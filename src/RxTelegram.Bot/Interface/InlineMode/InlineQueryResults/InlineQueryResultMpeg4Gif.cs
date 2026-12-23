@@ -52,7 +52,7 @@ public class InlineQueryResultMpeg4Gif : BaseInlineQueryResultMedia
     /// Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic,
     /// fixed-width text or inline URLs in the media caption.
     /// </summary>
-    public ParseMode ParseMode { get; set; }
+    public ParseMode? ParseMode { get; set; }
 
     /// <summary>
     /// Optional. True, if the caption must be shown above the message media

@@ -22,7 +22,7 @@ public class InputMediaPhoto : BaseInputMedia
     /// Optional. Send Markdown or HTML, if you want Telegram apps to show bold,
     /// italic, fixed-width text or inline URLs in the media caption.
     /// </summary>
-    public ParseMode ParseMode { get; set; }
+    public ParseMode? ParseMode { get; set; }
 
     /// <summary>
     /// List of special entities that appear in the caption, which can be specified instead of parse_mode
