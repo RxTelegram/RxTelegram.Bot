@@ -34,4 +34,9 @@ public class UniqueGift
     /// Backdrop of the gift
     /// </summary>
     public UniqueGiftBackdrop Backdrop { get; set; }
+
+    /// <summary>
+    /// Optional. Information about the chat that published the gift
+    /// </summary>
+    public Chat PublisherChat { get; set; }
 }

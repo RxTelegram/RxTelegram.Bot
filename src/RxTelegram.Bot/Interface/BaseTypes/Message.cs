@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.SuggestedPosts;
 using RxTelegram.Bot.Interface.BaseTypes.Checklists;
 using System;
 using System.Collections.Generic;
@@ -487,4 +488,49 @@ public class Message
     /// Optional. Service message: the price for paid messages in the corresponding direct messages chat of a channel has changed
     /// </summary>
     public DirectMessagePriceChanged DirectMessagePriceChanged { get; set; }
+
+    /// <summary>
+    /// Optional. Identifier of the specific checklist task that is being replied to
+    /// </summary>
+    public int? ReplyToChecklistTaskId { get; set; }
+
+    /// <summary>
+    /// Optional. Information about the direct messages chat topic that contains the message
+    /// </summary>
+    public DirectMessagesTopic DirectMessagesTopic { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the message is a paid post
+    /// </summary>
+    public bool? IsPaidPost { get; set; }
+
+    /// <summary>
+    /// Optional. Information about suggested post parameters if the message is a suggested post
+    /// </summary>
+    public SuggestedPostInfo SuggestedPostInfo { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a suggested post was approved
+    /// </summary>
+    public SuggestedPostApproved SuggestedPostApproved { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: approval of a suggested post has failed
+    /// </summary>
+    public SuggestedPostApprovalFailed SuggestedPostApprovalFailed { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a suggested post was declined
+    /// </summary>
+    public SuggestedPostDeclined SuggestedPostDeclined { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: payment for a suggested post was received
+    /// </summary>
+    public SuggestedPostPaid SuggestedPostPaid { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: payment for a suggested post was refunded
+    /// </summary>
+    public SuggestedPostRefunded SuggestedPostRefunded { get; set; }
 }

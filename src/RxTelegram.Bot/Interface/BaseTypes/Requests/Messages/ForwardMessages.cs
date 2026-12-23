@@ -36,5 +36,10 @@ public class ForwardMessages : BaseRequest
     /// </summary>
     public bool? ProtectContent { get; set; }
 
+    /// <summary>
+    /// Identifier of the direct messages topic; required if the message is sent to a direct messages chat
+    /// </summary>
+    public long? DirectMessagesTopicId { get; set; }
+
     protected override IValidationResult Validate() => this.CreateValidation();
 }

@@ -43,5 +43,10 @@ public class CopyMessages : BaseRequest
     /// </summary>
     public bool? RemoveCaption { get; set; }
 
+    /// <summary>
+    /// Identifier of the direct messages topic; required if the message is sent to a direct messages chat
+    /// </summary>
+    public long? DirectMessagesTopicId { get; set; }
+
     protected override IValidationResult Validate() => this.CreateValidation();
 }

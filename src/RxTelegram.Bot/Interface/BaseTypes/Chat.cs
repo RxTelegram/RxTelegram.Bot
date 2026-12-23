@@ -49,4 +49,9 @@ public class Chat
     /// Optional. True, if the supergroup chat is a forum (has topics enabled)
     /// </summary>
     public bool IsForum { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the chat is the direct messages chat of a channel
+    /// </summary>
+    public bool? IsDirectMessages { get; set; }
 }

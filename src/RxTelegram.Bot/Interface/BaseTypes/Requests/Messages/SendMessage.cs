@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.SuggestedPosts;
 using System.Collections.Generic;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Base;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Base.Interfaces;
@@ -68,4 +69,14 @@ public class SendMessage : BaseTextRequest, IProtectContent, IAllowPaidBroadcast
     /// The relevant Stars will be withdrawn from the bot's balance
     /// </summary>
     public bool? AllowPaidBroadcast { get; set; }
+
+    /// <summary>
+    /// Identifier of the direct messages topic; required if the message is sent to a direct messages chat
+    /// </summary>
+    public long? DirectMessagesTopicId { get; set; }
+
+    /// <summary>
+    /// Parameters of the suggested post; for direct messages chats only
+    /// </summary>
+    public SuggestedPostParameters SuggestedPostParameters { get; set; }
 }

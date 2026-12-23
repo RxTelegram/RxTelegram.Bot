@@ -819,4 +819,15 @@ public static class ValidationResultFactory
         checklist.Tasks == null ||
         checklist.Tasks.All(task => task != null && task.Id > 0 && !string.IsNullOrEmpty(task.Text)) &&
         checklist.Tasks.Select(task => task.Id).Distinct().Count() == checklist.Tasks.Count;
+
+    public static ValidationResult<ApproveSuggestedPost> CreateValidation(this ApproveSuggestedPost value) =>
+        new ValidationResult<ApproveSuggestedPost>(value)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.MessageId);
+
+    public static ValidationResult<DeclineSuggestedPost> CreateValidation(this DeclineSuggestedPost value) =>
+        new ValidationResult<DeclineSuggestedPost>(value)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.MessageId)
+            .ErrorIf(x => x.Comment != null && x.Comment.Length > 128, ValidationErrors.TextTooLong);
 }
