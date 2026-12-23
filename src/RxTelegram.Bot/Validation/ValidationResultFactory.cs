@@ -855,4 +855,10 @@ public static class ValidationResultFactory
 
     public static ValidationResult<SetMyProfilePhoto> CreateValidation(this SetMyProfilePhoto value) =>
         new ValidationResult<SetMyProfilePhoto>(value).ValidateRequired(x => x.Photo);
+
+    public static ValidationResult<SetChatMemberTag> CreateValidation(this SetChatMemberTag value) =>
+        new ValidationResult<SetChatMemberTag>(value)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.UserId)
+            .ErrorIf(x => x.Tag != null && x.Tag.Length > 16, ValidationErrors.TextTooLong);
 }

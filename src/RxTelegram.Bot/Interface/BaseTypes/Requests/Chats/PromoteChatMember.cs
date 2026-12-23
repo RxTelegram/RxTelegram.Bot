@@ -108,5 +108,10 @@ public class PromoteChatMember : BaseRequest
     /// </summary>
     public bool? CanManageDirectMessages { get; set; }
 
+    /// <summary>
+    /// Pass True if the administrator can edit the tags of regular members; for groups and supergroups only
+    /// </summary>
+    public bool? CanManageTags { get; set; }
+
     protected override IValidationResult Validate() => this.CreateValidation();
 }

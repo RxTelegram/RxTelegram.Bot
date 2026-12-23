@@ -88,4 +88,9 @@ public class ChatAdministratorRights
     /// Optional. True, if the administrator can manage direct messages of the channel; for channels only
     /// </summary>
     public bool? CanManageDirectMessages { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only
+    /// </summary>
+    public bool? CanManageTags { get; set; }
 }

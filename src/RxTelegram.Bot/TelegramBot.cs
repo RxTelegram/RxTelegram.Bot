@@ -1782,4 +1782,12 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     public Task<bool> RemoveMyProfilePhoto(CancellationToken cancellationToken = default) =>
         Get<bool>("removeMyProfilePhoto", cancellationToken: cancellationToken);
+
+    /// <summary>
+    /// Sets a tag for a regular member in a group or a supergroup.
+    /// </summary>
+    /// <param name="setChatMemberTag">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<bool> SetChatMemberTag(SetChatMemberTag setChatMemberTag, CancellationToken cancellationToken = default) =>
+        Post<bool>("setChatMemberTag", setChatMemberTag, cancellationToken);
 }

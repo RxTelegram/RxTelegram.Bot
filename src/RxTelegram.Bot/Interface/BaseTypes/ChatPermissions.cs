@@ -75,4 +75,9 @@ public class ChatPermissions
     /// If omitted defaults to the value of can_pin_messages
     /// </summary>
     public bool? CanManageTopics { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the user is allowed to edit their own tag. If omitted, defaults to the value of can_pin_messages
+    /// </summary>
+    public bool? CanEditTag { get; set; }
 }

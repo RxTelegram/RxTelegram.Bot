@@ -548,4 +548,9 @@ public class Message
     /// Optional. Service message: the chat owner has changed
     /// </summary>
     public ChatOwnerChanged ChatOwnerChanged { get; set; }
+
+    /// <summary>
+    /// Optional. Tag or custom title of the sender of the message; for supergroups only
+    /// </summary>
+    public string SenderTag { get; set; }
 }
