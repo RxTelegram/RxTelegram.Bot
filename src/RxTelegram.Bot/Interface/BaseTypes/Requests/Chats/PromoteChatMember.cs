@@ -103,5 +103,10 @@ public class PromoteChatMember : BaseRequest
     /// </summary>
     public bool? CanDeleteStories { get; set; }
 
+    /// <summary>
+    /// Pass True if the administrator can manage direct messages of the channel; for channels only
+    /// </summary>
+    public bool? CanManageDirectMessages { get; set; }
+
     protected override IValidationResult Validate() => this.CreateValidation();
 }

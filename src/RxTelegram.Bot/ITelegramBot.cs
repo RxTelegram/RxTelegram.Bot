@@ -1528,4 +1528,20 @@ public interface ITelegramBot
     /// </summary>
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     Task<StarAmount> GetMyStarBalance(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Use this method to approve a suggested post in a direct messages chat.
+    /// </summary>
+    /// <param name="approveSuggestedPost">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> ApproveSuggestedPost(ApproveSuggestedPost approveSuggestedPost, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Use this method to decline a suggested post in a direct messages chat.
+    /// </summary>
+    /// <param name="declineSuggestedPost">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> DeclineSuggestedPost(DeclineSuggestedPost declineSuggestedPost, CancellationToken cancellationToken = default);
 }

@@ -1,3 +1,5 @@
+using RxTelegram.Bot.Interface.BaseTypes;
+
 namespace RxTelegram.Bot.Interface.Stickers;
 
 /// <summary>
@@ -34,4 +36,9 @@ public class Gift
     /// Optional. The number of remaining gifts of this type that can be sent; for limited gifts only
     /// </summary>
     public int RemainingCount { get; set; }
+
+    /// <summary>
+    /// Optional. Information about the chat that published the gift
+    /// </summary>
+    public Chat PublisherChat { get; set; }
 }

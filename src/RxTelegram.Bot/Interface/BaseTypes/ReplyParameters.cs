@@ -17,4 +17,9 @@ public class ReplyParameters
     public List<MessageEntity> QuoteEntities { get; set; }
 
     public int QuotePosition { get; set; }
+
+    /// <summary>
+    /// Optional. Identifier of the specific checklist task to be replied to
+    /// </summary>
+    public int? ChecklistTaskId { get; set; }
 }

@@ -179,4 +179,9 @@ public class ChatMember
     /// Optional. True, if the administrator can delete stories posted by other users; channels only
     /// </summary>
     public bool? CanDeleteStories { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the administrator can manage direct messages of the channel; for channels only
+    /// </summary>
+    public bool? CanManageDirectMessages { get; set; }
 }

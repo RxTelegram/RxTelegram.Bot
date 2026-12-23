@@ -1709,4 +1709,22 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     public Task<StarAmount> GetMyStarBalance(CancellationToken cancellationToken = default) =>
         Get<StarAmount>("getMyStarBalance", cancellationToken: cancellationToken);
+
+    /// <summary>
+    /// Use this method to approve a suggested post in a direct messages chat.
+    /// </summary>
+    /// <param name="approveSuggestedPost">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    public Task<bool> ApproveSuggestedPost(ApproveSuggestedPost approveSuggestedPost, CancellationToken cancellationToken = default) =>
+        Post<bool>("approveSuggestedPost", approveSuggestedPost, cancellationToken);
+
+    /// <summary>
+    /// Use this method to decline a suggested post in a direct messages chat.
+    /// </summary>
+    /// <param name="declineSuggestedPost">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    public Task<bool> DeclineSuggestedPost(DeclineSuggestedPost declineSuggestedPost, CancellationToken cancellationToken = default) =>
+        Post<bool>("declineSuggestedPost", declineSuggestedPost, cancellationToken);
 }

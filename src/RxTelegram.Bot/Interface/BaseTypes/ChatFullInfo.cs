@@ -269,4 +269,14 @@ public class ChatFullInfo
     /// Returned only in <see cref="ITelegramBot.GetChat(GetChat,CancellationToken)"/>.
     /// </summary>
     public ChatLocation Location { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the chat is the direct messages chat of a channel
+    /// </summary>
+    public bool? IsDirectMessages { get; set; }
+
+    /// <summary>
+    /// Optional. Information about the corresponding channel chat; for direct messages chats only
+    /// </summary>
+    public Chat ParentChat { get; set; }
 }
