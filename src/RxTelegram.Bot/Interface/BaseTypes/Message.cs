@@ -533,4 +533,9 @@ public class Message
     /// Optional. Service message: payment for a suggested post was refunded
     /// </summary>
     public SuggestedPostRefunded SuggestedPostRefunded { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: upgrade of a gift was purchased after the gift was sent
+    /// </summary>
+    public GiftInfo GiftUpgradeSent { get; set; }
 }

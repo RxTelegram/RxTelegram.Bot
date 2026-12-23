@@ -24,4 +24,9 @@ public class AcceptedGiftTypes
     /// True, if a Telegram Premium subscription is accepted
     /// </summary>
     public bool PremiumSubscription { get; set; }
+
+    /// <summary>
+    /// True, if transfers of unique gifts from channels are accepted
+    /// </summary>
+    public bool GiftsFromChannels { get; set; }
 }

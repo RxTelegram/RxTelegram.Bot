@@ -50,4 +50,14 @@ public class GiftInfo
     /// otherwise, everyone will be able to see them
     /// </summary>
     public bool? IsPrivate { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the gift's upgrade was purchased after the gift was sent
+    /// </summary>
+    public bool? IsUpgradeSeparate { get; set; }
+
+    /// <summary>
+    /// Optional. Unique number reserved for this gift when upgraded
+    /// </summary>
+    public int? UniqueGiftNumber { get; set; }
 }

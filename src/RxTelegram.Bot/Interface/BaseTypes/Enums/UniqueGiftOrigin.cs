@@ -18,5 +18,15 @@ public enum UniqueGiftOrigin
     /// <summary>
     /// The gift was bought from another user
     /// </summary>
-    Resale
+    Resale,
+
+    /// <summary>
+    /// An upgrade purchased after the gift was sent
+    /// </summary>
+    GiftedUpgrade,
+
+    /// <summary>
+    /// The gift was bought or sold through a gift purchase offer
+    /// </summary>
+    Offer
 }

@@ -1544,4 +1544,32 @@ public interface ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     /// <returns>Returns True on success.</returns>
     Task<bool> DeclineSuggestedPost(DeclineSuggestedPost declineSuggestedPost, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Streams a partial message to a user while the message is being generated.
+    /// </summary>
+    /// <param name="sendMessageDraft">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<bool> SendMessageDraft(SendMessageDraft sendMessageDraft, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the gifts owned and hosted by a user.
+    /// </summary>
+    /// <param name="getUserGifts">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<OwnedGifts> GetUserGifts(GetUserGifts getUserGifts, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the gifts owned by a chat.
+    /// </summary>
+    /// <param name="getChatGifts">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<OwnedGifts> GetChatGifts(GetChatGifts getChatGifts, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Reposts a story on behalf of a business account from another business account.
+    /// </summary>
+    /// <param name="repostStory">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<Story> RepostStory(RepostStory repostStory, CancellationToken cancellationToken = default);
 }

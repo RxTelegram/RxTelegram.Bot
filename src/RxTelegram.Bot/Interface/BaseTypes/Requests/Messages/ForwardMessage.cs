@@ -55,5 +55,10 @@ public class ForwardMessage : BaseRequest, IProtectContent
     /// </summary>
     public SuggestedPostParameters SuggestedPostParameters { get; set; }
 
+    /// <summary>
+    /// Optional. Unique identifier of the message effect to be added to the message; for private chats only
+    /// </summary>
+    public string MessageEffectId { get; set; }
+
     protected override IValidationResult Validate() => this.CreateValidation();
 }

@@ -70,4 +70,9 @@ public class User
     /// Optional. True, if the bot has a main Web App. Returned only in <see cref="ITelegramBot.GetMe"/>.
     /// </summary>
     public bool? HasMainWebApp { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the bot has forum topic mode enabled in private chats; returned only in getMe
+    /// </summary>
+    public bool? HasTopicsEnabled { get; set; }
 }

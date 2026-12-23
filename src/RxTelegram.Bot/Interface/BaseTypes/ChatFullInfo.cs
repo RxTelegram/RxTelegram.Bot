@@ -279,4 +279,19 @@ public class ChatFullInfo
     /// Optional. Information about the corresponding channel chat; for direct messages chats only
     /// </summary>
     public Chat ParentChat { get; set; }
+
+    /// <summary>
+    /// Optional. For private chats, the rating of the user
+    /// </summary>
+    public UserRating Rating { get; set; }
+
+    /// <summary>
+    /// Optional. The number of Telegram Stars a general user has to pay to send a message to the chat
+    /// </summary>
+    public int? PaidMessageStarCount { get; set; }
+
+    /// <summary>
+    /// Optional. The color scheme based on a unique gift
+    /// </summary>
+    public UniqueGiftColors UniqueGiftColors { get; set; }
 }
