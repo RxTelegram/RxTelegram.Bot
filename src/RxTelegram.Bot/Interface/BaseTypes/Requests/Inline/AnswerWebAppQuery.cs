@@ -1,4 +1,6 @@
 using RxTelegram.Bot.Interface.InlineMode.InlineQueryResults;
+using RxTelegram.Bot.Interface.Validation;
+using RxTelegram.Bot.Validation;
 
 namespace RxTelegram.Bot.Interface.BaseTypes.Requests.Inline;
 
@@ -7,7 +9,7 @@ namespace RxTelegram.Bot.Interface.BaseTypes.Requests.Inline;
 /// message on behalf of the user to the chat from which the query originated.
 /// On success, a SentWebAppMessage object is returned.
 /// </summary>
-public class AnswerWebAppQuery
+public class AnswerWebAppQuery : BaseValidation
 {
     /// <summary>
     /// Required
@@ -20,4 +22,6 @@ public class AnswerWebAppQuery
     /// A JSON-serialized object describing the message to be sent
     /// </summary>
     public BaseInlineQueryResult Type { get; set; }
+
+    protected override IValidationResult Validate() => this.CreateValidation();
 }

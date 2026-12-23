@@ -16,12 +16,22 @@ namespace RxTelegram.Bot.Api;
 
 public abstract class BaseTelegramBot
 {
-    private readonly HttpClient _client = new HttpClient();
+    private readonly HttpClient _client;
 
-    protected readonly HttpClient FileClient = new HttpClient();
+    protected readonly HttpClient FileClient;
 
-    protected BaseTelegramBot(BotInfo botInfo)
+    protected BaseTelegramBot(BotInfo botInfo) : this(botInfo, null)
     {
+    }
+
+    /// <summary>
+    ///     Test seam: allows the transport to be replaced so requests can be verified without network access.
+    ///     Pass null to use the default handler.
+    /// </summary>
+    internal BaseTelegramBot(BotInfo botInfo, HttpMessageHandler messageHandler)
+    {
+        _client = messageHandler == null ? new HttpClient() : new HttpClient(messageHandler);
+        FileClient = messageHandler == null ? new HttpClient() : new HttpClient(messageHandler);
         _client.BaseAddress = new Uri(botInfo.BotUrl);
         FileClient.BaseAddress = new Uri(botInfo.BotFileUrl);
     }

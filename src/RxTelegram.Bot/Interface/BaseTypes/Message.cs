@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.Games;
 using RxTelegram.Bot.Interface.Giveaway;
 using RxTelegram.Bot.Interface.Passport;
@@ -138,6 +139,11 @@ public class Message
     /// Optional. Signature of the post author for messages in channels, or the custom title of an anonymous group administrator
     /// </summary>
     public string AuthorSignature { get; set; }
+
+    /// <summary>
+    /// Optional. The number of Telegram Stars that were paid by the sender of the message to send it
+    /// </summary>
+    public long PaidStarCount { get; set; }
 
     /// <summary>
     /// Optional. For text messages, the actual UTF-8 text of the message
@@ -415,6 +421,21 @@ public class Message
     /// Optional. Service message: a giveaway without public winners was completed
     /// </summary>
     public GiveawayCompleted GiveawayCompleted { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: the price for paid messages has changed in the chat
+    /// </summary>
+    public PaidMessagePriceChanged PaidMessagePriceChanged { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a regular gift was sent or received
+    /// </summary>
+    public GiftInfo Gift { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a unique gift was sent or received
+    /// </summary>
+    public UniqueGiftInfo UniqueGift { get; set; }
 
     /// <summary>
     /// Optional. Service message: video chat scheduled

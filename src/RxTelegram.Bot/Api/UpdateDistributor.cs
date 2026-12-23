@@ -2,6 +2,7 @@ using RxTelegram.Bot.Interface.BaseTypes;
 using RxTelegram.Bot.Interface.BaseTypes.Enums;
 using RxTelegram.Bot.Interface.InlineMode;
 using RxTelegram.Bot.Interface.Payments;
+using RxTelegram.Bot.Interface.Reaction;
 using RxTelegram.Bot.Interface.Setup;
 using RxTelegram.Bot.Utils.Rx;
 using System;
@@ -36,6 +37,8 @@ public sealed class UpdateDistributor : IUpdateManager, IDisposable
     public IObservable<Message> EditedMessage => Selector(UpdateType.EditedMessage, update => update.EditedMessage);
     public IObservable<InlineQuery> InlineQuery => Selector(UpdateType.InlineQuery, update => update.InlineQuery);
     public IObservable<Message> Message => Selector(UpdateType.Message, update => update.Message);
+    public IObservable<MessageReactionUpdated> MessageReaction => Selector(UpdateType.MessageReaction, update => update.MessageReaction);
+    public IObservable<MessageReactionCountUpdated> MessageReactionCount => Selector(UpdateType.MessageReactionCount, update => update.MessageReactionCount);
     public IObservable<ChatMemberUpdated> MyChatMember => Selector(UpdateType.MyChatMember, update => update.MyChatMember);
     public IObservable<Poll> Poll => Selector(UpdateType.Poll, update => update.Poll);
     public IObservable<PollAnswer> PollAnswer => Selector(UpdateType.PollAnswer, update => update.PollAnswer);
@@ -62,6 +65,8 @@ public sealed class UpdateDistributor : IUpdateManager, IDisposable
   public IAsyncEnumerable<Poll> PollEnumerable() => Poll.ToAsyncEnumerable();
   public IAsyncEnumerable<PreCheckoutQuery> PreCheckoutQueryEnumerable() => PreCheckoutQuery.ToAsyncEnumerable();
   public IAsyncEnumerable<ChatBoostRemoved> RemovedChatBoostEnumerable() => RemovedChatBoost.ToAsyncEnumerable();
+  public IAsyncEnumerable<MessageReactionUpdated> MessageReactionEnumerable() => MessageReaction.ToAsyncEnumerable();
+  public IAsyncEnumerable<MessageReactionCountUpdated> MessageReactionCountEnumerable() => MessageReactionCount.ToAsyncEnumerable();
   public IAsyncEnumerable<Update> UpdateEnumerable() => Update.ToAsyncEnumerable();
 
 #endif
@@ -124,6 +129,11 @@ public sealed class UpdateDistributor : IUpdateManager, IDisposable
 
     public void Set(IObservable<Update> tracker)
     {
+        if (tracker == null)
+        {
+            throw new ArgumentNullException(nameof(tracker));
+        }
+
         // Configure the current tracker to listen for all types of updates
         // before switching to a new one
         (_tracker.Current as ITrackerSetup)?.Set(null);
