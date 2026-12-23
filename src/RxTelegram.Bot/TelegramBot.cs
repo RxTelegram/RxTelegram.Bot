@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using RxTelegram.Bot.Api;
@@ -39,6 +40,12 @@ public class TelegramBot : BaseTelegramBot, ITelegramBot
     }
 
     public TelegramBot(BotInfo botInfo) : base(botInfo) => Updates = new UpdateManager(this);
+
+    /// <summary>
+    ///     Test seam: see <see cref="BaseTelegramBot(BotInfo, HttpMessageHandler)"/>.
+    /// </summary>
+    internal TelegramBot(BotInfo botInfo, HttpMessageHandler messageHandler) : base(botInfo, messageHandler) =>
+        Updates = new UpdateManager(this);
 
     public IUpdateManager Updates { get; }
 

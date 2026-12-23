@@ -28,35 +28,62 @@ public static class ValidationResultExtension
         res.ValidationErrors.Add(new ValidationError(property, error));
 
     /// <summary>
-    /// Test whether the condition evaluates to false. If so, we add a new error to the ValidationErrors
+    /// Adds a validation error when the condition is <c>true</c>.
+    /// Describe the <b>invalid</b> state, for example <c>ErrorIf(x =&gt; x.Name.Length &gt; 128, TextTooLong)</c>.
     /// </summary>
     /// <param name="res"></param>
-    /// <param name="condition">Condition to test for</param>
+    /// <param name="condition">The state that is not allowed</param>
     /// <param name="validationErrors">Enum error for Errormessage</param>
     /// <param name="error">Error message string</param>
+    public static ValidationResult<T> ErrorIf<T>(
+        this ValidationResult<T> res,
+        Expression<Func<T, bool>> condition,
+        ValidationErrors? validationErrors = null,
+        string error = null) => Evaluate(res, condition, true, validationErrors, error);
+
+    /// <summary>
+    /// Adds a validation error when the condition is <c>false</c>.
+    /// Describe the <b>valid</b> state, for example <c>ErrorUnless(x =&gt; x.Options.Count &gt;= 2, InvalidOptionCount)</c>.
+    /// </summary>
+    /// <param name="res"></param>
+    /// <param name="condition">The state that is required</param>
+    /// <param name="validationErrors">Enum error for Errormessage</param>
+    /// <param name="error">Error message string</param>
+    public static ValidationResult<T> ErrorUnless<T>(
+        this ValidationResult<T> res,
+        Expression<Func<T, bool>> condition,
+        ValidationErrors? validationErrors = null,
+        string error = null) => Evaluate(res, condition, false, validationErrors, error);
+
+    /// <summary>
+    /// Adds a validation error when the condition is <c>true</c>.
+    /// </summary>
+    [Obsolete("Renamed to ErrorIf. The behaviour is unchanged: the error is added when the condition is TRUE, " +
+              "so the condition must describe the invalid state, not the valid one.")]
     public static ValidationResult<T> IsTrue<T>(
         this ValidationResult<T> res,
         Expression<Func<T, bool>> condition,
         ValidationErrors? validationErrors = null,
-        string error = null) => BoolComparison(res, condition, false, validationErrors, error);
+        string error = null) => Evaluate(res, condition, true, validationErrors, error);
 
     /// <summary>
-    /// Test whether the condition evaluates to true. If so, we add a new error to the ValidationErrors
+    /// Adds a validation error when the condition is <c>false</c>.
     /// </summary>
-    /// <param name="res"></param>
-    /// <param name="condition">Condition to test for</param>
-    /// <param name="validationErrors">Enum error for Errormessage</param>
-    /// <param name="error">Error message string</param>
+    [Obsolete("Renamed to ErrorUnless. The behaviour is unchanged: the error is added when the condition is FALSE, " +
+              "so the condition must describe the valid state.")]
     public static ValidationResult<T> IsFalse<T>(
         this ValidationResult<T> res,
         Expression<Func<T, bool>> condition,
         ValidationErrors? validationErrors = null,
-        string error = null) => BoolComparison(res, condition, true, validationErrors, error);
+        string error = null) => Evaluate(res, condition, false, validationErrors, error);
 
-    private static ValidationResult<T> BoolComparison<T>(
+    /// <summary>
+    /// Evaluates the condition and records an error when it matches <paramref name="errorWhen"/>.
+    /// </summary>
+    private static ValidationResult<T> Evaluate<T>(
         ValidationResult<T> res,
         Expression<Func<T, bool>> condition,
-        bool shouldBe,
+        bool errorWhen,
         ValidationErrors? validationErrors = null,
         string error = null)
     {
@@ -65,7 +92,7 @@ public static class ValidationResultExtension
                           .OrderBy(x => x)
                           .ToList();
         var conditionFunc = condition.Compile();
-        if (conditionFunc(res.Value) == shouldBe)
+        if (conditionFunc(res.Value) != errorWhen)
         {
             return res;
         }

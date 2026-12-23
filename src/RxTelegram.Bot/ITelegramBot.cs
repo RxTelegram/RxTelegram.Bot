@@ -1303,6 +1303,38 @@ public interface ITelegramBot
     Task<bool> SendGift(SendGift sendGift, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Verifies a user on behalf of the organization which is represented by the bot.
+    /// </summary>
+    /// <param name="verifyUser">The user to verify</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> VerifyUser(VerifyUser verifyUser, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Verifies a chat on behalf of the organization which is represented by the bot.
+    /// </summary>
+    /// <param name="verifyChat">The chat to verify</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> VerifyChat(VerifyChat verifyChat, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Removes verification from a user who is currently verified on behalf of the organization represented by the bot.
+    /// </summary>
+    /// <param name="removeUserVerification">The user to remove verification from</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> RemoveUserVerification(RemoveUserVerification removeUserVerification, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Removes verification from a chat that is currently verified on behalf of the organization represented by the bot.
+    /// </summary>
+    /// <param name="removeChatVerification">The chat to remove verification from</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> RemoveChatVerification(RemoveChatVerification removeChatVerification, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Gifts a Telegram Premium subscription to the given user.
     /// </summary>
     /// <param name="giftPremiumSubscription">Details for the premium subscription to gift.</param>
