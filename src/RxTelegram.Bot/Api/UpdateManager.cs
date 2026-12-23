@@ -17,6 +17,9 @@ namespace RxTelegram.Bot.Api;
 
 public class UpdateManager : IUpdateManager
 {
+    public void Set(IObservable<Update> tracker) =>
+        throw new NotSupportedException($"{nameof(UpdateManager)} always uses long polling, use {nameof(UpdateDistributor)} instead.");
+
     public IObservable<Update> Update => _update;
 
     public IObservable<Message> Message => _message;
