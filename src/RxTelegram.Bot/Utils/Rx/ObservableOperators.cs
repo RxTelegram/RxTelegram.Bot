@@ -2,10 +2,8 @@ using System;
 
 namespace RxTelegram.Bot.Utils.Rx;
 
-public static class ObservableOperators
+internal static class ObservableOperators
 {
-    public static IObservable<T> DoOnDispose<T>(this IObservable<T> source, Action onDispose)
-      => new DoOnDisposeObservable<T>(source, onDispose);
     public static IObservable<T> DoOnSubscribe<T>(this IObservable<T> source, Action onSubscribe)
       => new DoOnSubscribeObservable<T>(source, onSubscribe);
     public static IObservable<T> Finally<T>(this IObservable<T> source, Action onTerminate)

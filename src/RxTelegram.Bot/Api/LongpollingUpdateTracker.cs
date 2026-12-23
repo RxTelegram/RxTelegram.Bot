@@ -12,9 +12,7 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
   : IObservable<Update>, ITrackerSetup
 {
     private readonly ITelegramBot _telegramBot = telegramBot;
-    private const int NotRunning = 0;
-    private const int Running = 1;
-    private int _isRunning = NotRunning;
+    private bool _isRunning; // guarded by _observers
     private CancellationTokenSource _cancellationTokenSource;
     private UpdateType[] _trackedUpdateTypes = [];
     readonly List<IObserver<Update>> _observers = new List<IObserver<Update>>();
@@ -53,23 +51,24 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
         }
         finally
         {
-            _cancellationTokenSource.Dispose();
+            var tokenSource = _cancellationTokenSource;
             _cancellationTokenSource = null;
+            tokenSource.Dispose();
 
-            if (!_observers.Any())
+            // observers may have subscribed again while handling an error
+            lock (_observers)
             {
-                Volatile.Write(ref _isRunning, NotRunning);
-            }
-            else
-            {
-                RunUpdateTask();
+                _isRunning = _observers.Count != 0;
+                if (_isRunning)
+                {
+                    Task.Run(RunUpdateSafe);
+                }
             }
         }
-        void RunUpdateTask() => Task.Run(RunUpdateSafe);
     }
 
-    private int? _offset; // Offset must be preserved for all errors except TaskCanceledException.
-                        // Using a local variable may cause duplicates if an exception occurs.
+    // Preserved across cancellations and errors, otherwise already handled updates are delivered again.
+    private int? _offset;
     internal async Task RunUpdate()
     {
 
@@ -104,9 +103,8 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
                 var lastId = result.Length - 1;
                 _offset = result[lastId].UpdateId + 1;
             }
-            catch (TaskCanceledException)
+            catch (OperationCanceledException)
             {
-                _offset = null;
                 _cancellationTokenSource = new CancellationTokenSource();
             }
             catch (Exception exception)
@@ -118,14 +116,29 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
     }
     internal void NotifyObservers(Update[] updates)
     {
-        for (var uid = 0; uid != updates.Length; ++uid)
+        foreach (var update in updates)
         {
-            for (var oid = 0; oid != _observers.Count; ++oid)
+            IObserver<Update>[] current;
+            lock (_observers)
             {
-                _observers[oid].OnNext(updates[uid]);
+                current = _observers.ToArray(); // observers may unsubscribe while being notified
+            }
+
+            foreach (var observer in current)
+            {
+                try
+                {
+                    observer.OnNext(update);
+                }
+                catch (Exception ex)
+                {
+                    // a failing handler must not stop the polling for all other observers
+                    ExceptionHelpers.ThrowIfFatal(ex);
+                }
             }
         }
     }
+
     internal void OnException(Exception exception)
     {
         IObserver<Update>[] current;
@@ -152,21 +165,17 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
     }
     internal void Remove(IObserver<Update> observer)
     {
-        if (!_observers.Contains(observer))
-        {
-            return;
-        }
-
         lock (_observers)
         {
-            _observers.Remove(observer);
+            if (!_observers.Remove(observer) || _observers.Count != 0)
+            {
+                return;
+            }
         }
 
-        if (!_observers.Any() && Volatile.Read(ref _isRunning) == Running)
-        {
-            _cancellationTokenSource?.Cancel();
-        }
+        _cancellationTokenSource?.Cancel();
     }
+
     public IDisposable Subscribe(IObserver<Update> observer)
     {
         if (observer == null)
@@ -177,11 +186,11 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
         lock (_observers)
         {
             _observers.Add(observer);
-        }
-
-        if (Interlocked.Exchange(ref _isRunning, Running) == NotRunning)
-        {
-            Task.Run(RunUpdateSafe);
+            if (!_isRunning)
+            {
+                _isRunning = true;
+                Task.Run(RunUpdateSafe);
+            }
         }
 
         return new DisposableAction(() => Remove(observer));

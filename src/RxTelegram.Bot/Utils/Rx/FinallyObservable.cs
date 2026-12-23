@@ -16,25 +16,37 @@ internal class FinallyObservable<T>(IObservable<T> source, Action onTerminate) :
         }
 
         var finallyObserver = new FinallyObserver(observer, _onTerminate);
-        var subscription = _source.Subscribe(finallyObserver);
+        finallyObserver.Attach(_source.Subscribe(finallyObserver));
 
-        return new DisposableAction(() => finallyObserver.DisposeSubscription(subscription));
+        return new DisposableAction(finallyObserver.DisposeSubscription);
     }
 
     private sealed class FinallyObserver(IObserver<T> observer, Action onTerminate) : IObserver<T>
     {
         private int _terminated;
+        private IDisposable _subscription;
 
-        public void DisposeSubscription(IDisposable subscription)
+        public void Attach(IDisposable subscription)
         {
-            subscription.Dispose();
+            _subscription = subscription;
+
+            // the source may have terminated while subscribing
+            if (Volatile.Read(ref _terminated) == 1)
+            {
+                DisposeSubscription();
+            }
+        }
+
+        public void DisposeSubscription()
+        {
+            Interlocked.Exchange(ref _subscription, null)?.Dispose();
             Terminate();
         }
 
         public void OnCompleted()
         {
             observer.OnCompleted();
-            Terminate();
+            DisposeSubscription();
         }
 
         public void OnError(Exception error)
@@ -49,11 +61,22 @@ internal class FinallyObservable<T>(IObservable<T> source, Action onTerminate) :
             }
             finally
             {
-                Terminate();
+                DisposeSubscription();
             }
         }
 
-        public void OnNext(T value) => observer.OnNext(value);
+        public void OnNext(T value)
+        {
+            try
+            {
+                observer.OnNext(value);
+            }
+            catch (Exception ex)
+            {
+                // exceptions of subscribers are ignored, as UpdateManager did before; this also covers custom trackers
+                ExceptionHelpers.ThrowIfFatal(ex);
+            }
+        }
 
         private void Terminate()
         {

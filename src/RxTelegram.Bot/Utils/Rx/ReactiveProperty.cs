@@ -5,7 +5,7 @@ using System.Threading;
 
 namespace RxTelegram.Bot.Utils.Rx;
 
-public class ReactiveProperty<T>() : ISubject<T>, IDisposable
+internal class ReactiveProperty<T>() : ISubject<T>, IDisposable
 {
     private static readonly List<IObserver<T>> Terminated = [];
     private readonly object _lock = new object();
@@ -32,7 +32,7 @@ public class ReactiveProperty<T>() : ISubject<T>, IDisposable
         lock (_lock)
         {
             ThrowIfDisposed();
-            foreach (var observer in _observers)
+            foreach (var observer in _observers.ToArray())
             {
                 observer.OnCompleted();
             }
@@ -47,7 +47,7 @@ public class ReactiveProperty<T>() : ISubject<T>, IDisposable
             ThrowIfDisposed();
             _error = error;
             Current = default;
-            foreach (var observer in _observers)
+            foreach (var observer in _observers.ToArray())
             {
                 try
                 {
@@ -72,7 +72,7 @@ public class ReactiveProperty<T>() : ISubject<T>, IDisposable
             ThrowIfDisposed();
             Current = value;
 
-            foreach (var observer in _observers)
+            foreach (var observer in _observers.ToArray())
             {
                 observer.OnNext(value);
             }

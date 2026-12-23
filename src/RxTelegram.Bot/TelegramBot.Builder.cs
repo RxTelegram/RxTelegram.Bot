@@ -32,9 +32,15 @@ public partial class TelegramBot
         public TelegramBot Build()
         {
             var bot = new TelegramBot(_token);
-            _tracker ??= new LongPollingUpdateTracker(bot);
-            bot.Updates = _updateManager ?? new UpdateDistributor(_tracker);
-            bot.Updates.Set(_tracker);
+            if (_updateManager != null)
+            {
+                bot.Updates = _updateManager;
+            }
+
+            if (_tracker != null)
+            {
+                bot.Updates.Set(_tracker);
+            }
 
             return bot;
         }
