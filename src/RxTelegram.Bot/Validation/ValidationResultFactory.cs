@@ -12,6 +12,7 @@ using RxTelegram.Bot.Interface.BaseTypes.Requests.GeneralForum;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Inline;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Messages;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Users;
+using RxTelegram.Bot.Interface.Business.Requests;
 using RxTelegram.Bot.Interface.Games.Requests;
 using RxTelegram.Bot.Interface.InlineMode;
 using RxTelegram.Bot.Interface.InlineMode.InlineQueryResults;
@@ -20,40 +21,42 @@ using RxTelegram.Bot.Interface.Payments.Requests;
 using RxTelegram.Bot.Interface.Reaction.Requests;
 using RxTelegram.Bot.Interface.Setup;
 using RxTelegram.Bot.Interface.Stickers.Requests;
+using RxTelegram.Bot.Interface.Story;
+using RxTelegram.Bot.Interface.Story.Requests;
 
 namespace RxTelegram.Bot.Validation;
 
 public static class ValidationResultFactory
 {
     public static ValidationResult<CreateNewStickerSet> CreateValidation(this CreateNewStickerSet value) =>
-        new ValidationResult<CreateNewStickerSet>(value).IsTrue(x => x.UserId < 1, ValidationErrors.IdLowerThanOne)
+        new ValidationResult<CreateNewStickerSet>(value).ErrorIf(x => x.UserId < 1, ValidationErrors.IdLowerThanOne)
                                                         .ValidateRequired(x => x.UserId)
                                                         .ValidateRequired(x => x.Name)
                                                         .ValidateRequired(x => x.Title)
                                                         .ValidateRequired(x => x.Stickers)
-                                                        .IsFalse(x => x.Name != null && x.Name.Contains("_by_"),
-                                                                 ValidationErrors.InvalidStickerName);
+                                                        .ErrorUnless(x => x.Name != null && x.Name.Contains("_by_"),
+                                                                     ValidationErrors.InvalidStickerName);
 
     public static ValidationResult<SendLocation> CreateValidation(this SendLocation value) => new ValidationResult<SendLocation>(value)
         .ValidateRequired(x => x.ChatId)
         .ValidateRequired(x => x.Latitude)
         .ValidateRequired(x => x.Longitude)
-        .IsFalse(x => x.Heading != null && x.Heading < 1 && x.Heading > 360, ValidationErrors.HeadingOutOfRange)
-        .IsFalse(x => x.ProximityAlertRadius != null && x.ProximityAlertRadius < 1 && x.ProximityAlertRadius > 100000,
+        .ErrorIf(x => x.Heading != null && (x.Heading < 1 || x.Heading > 360), ValidationErrors.HeadingOutOfRange)
+        .ErrorIf(x => x.ProximityAlertRadius != null && (x.ProximityAlertRadius < 1 || x.ProximityAlertRadius > 100000),
                  ValidationErrors.ProximityAlertRadiusOutOfRange)
-        .IsFalse(x => x.HorizontalAccuracy != null && x.ProximityAlertRadius < 0 && x.ProximityAlertRadius > 1500,
+        .ErrorIf(x => x.HorizontalAccuracy != null && (x.HorizontalAccuracy < 0 || x.HorizontalAccuracy > 1500),
                  ValidationErrors.HorizontalAccuracyOutOfRange);
 
     public static ValidationResult<EditMessageLiveLocation> CreateValidation(this EditMessageLiveLocation value) =>
         new ValidationResult<EditMessageLiveLocation>(value).ValidateRequired(x => x.Latitude)
                                                             .ValidateRequired(x => x.Longitude)
-                                                            .IsTrue(x => x.ChatId == null && x.MessageId == null && x.InlineMessageId == null,
-                                                                    ValidationErrors.InlineMessageIdChatIdMessageIdRequiredOr)
-                                                            .IsFalse(x => x.Heading != null && x.Heading < 1 && x.Heading > 360,
+                                                            .ErrorIf(x => x.ChatId == null && x.MessageId == null && x.InlineMessageId == null,
+                                                                     ValidationErrors.InlineMessageIdChatIdMessageIdRequiredOr)
+                                                            .ErrorIf(x => x.Heading != null && (x.Heading < 1 || x.Heading > 360),
                                                                      ValidationErrors.HeadingOutOfRange)
-                                                            .IsFalse(x => x.ProximityAlertRadius != null && x.ProximityAlertRadius < 1 && x.ProximityAlertRadius > 100000,
+                                                            .ErrorIf(x => x.ProximityAlertRadius != null && (x.ProximityAlertRadius < 1 || x.ProximityAlertRadius > 100000),
                                                                      ValidationErrors.ProximityAlertRadiusOutOfRange)
-                                                            .IsFalse(x => x.HorizontalAccuracy != null && x.ProximityAlertRadius < 0 && x.ProximityAlertRadius > 1500,
+                                                            .ErrorIf(x => x.HorizontalAccuracy != null && (x.HorizontalAccuracy < 0 || x.HorizontalAccuracy > 1500),
                                                                      ValidationErrors.HorizontalAccuracyOutOfRange);
 
     public static ValidationResult<GetChat> CreateValidation(this GetChat value) =>
@@ -115,8 +118,8 @@ public static class ValidationResultFactory
     public static ValidationResult<SendMediaGroup> CreateValidation(this SendMediaGroup value) =>
         new ValidationResult<SendMediaGroup>(value).ValidateRequired(x => x.ChatId)
                                                    .ValidateRequired(x => x.Media)
-                                                   .IsFalse(x => x.Media != null && x.Media.All(input => input.GetType() == typeof(InputMediaPhoto) || input.GetType() == typeof(InputMediaDocument) || input.GetType() == typeof(InputMediaAudio) || input.GetType() == typeof(InputMediaVideo)),
-                                                            ValidationErrors.OnlySomeInputMediaTypesAllowed);
+                                                   .ErrorUnless(x => x.Media != null && x.Media.All(input => input.GetType() == typeof(InputMediaPhoto) || input.GetType() == typeof(InputMediaDocument) || input.GetType() == typeof(InputMediaAudio) || input.GetType() == typeof(InputMediaVideo)),
+                                                                ValidationErrors.OnlySomeInputMediaTypesAllowed);
 
     public static ValidationResult<BanChatMember> CreateValidation(this BanChatMember value) => new ValidationResult<BanChatMember>(value)
         .ValidateRequired(x => x.ChatId)
@@ -197,17 +200,17 @@ public static class ValidationResultFactory
 
     public static ValidationResult<EditMessageText> CreateValidation(this EditMessageText value) =>
         new ValidationResult<EditMessageText>(value)
-            .IsTrue(x => (x.ChatId == null || !x.ChatId.HasValue) && x.MessageId == null && string.IsNullOrEmpty(x.InlineMessageId),
-                    ValidationErrors.InlineMessageIdChatIdMessageIdRequiredOr)
-            .IsTrue(x => x.ChatId != null && x.ChatId.HasValue && x.MessageId != null && !string.IsNullOrEmpty(x.InlineMessageId),
-                    ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
-            .IsTrue(x => (x.ChatId == null || !x.ChatId.HasValue) && x.MessageId != null && !string.IsNullOrEmpty(x.InlineMessageId),
-                    ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
-            .IsTrue(x => x.ChatId != null && x.ChatId.HasValue && x.MessageId == null && !string.IsNullOrEmpty(x.InlineMessageId),
-                    ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
+            .ErrorIf(x => (x.ChatId == null || !x.ChatId.HasValue) && x.MessageId == null && string.IsNullOrEmpty(x.InlineMessageId),
+                     ValidationErrors.InlineMessageIdChatIdMessageIdRequiredOr)
+            .ErrorIf(x => x.ChatId != null && x.ChatId.HasValue && x.MessageId != null && !string.IsNullOrEmpty(x.InlineMessageId),
+                     ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
+            .ErrorIf(x => (x.ChatId == null || !x.ChatId.HasValue) && x.MessageId != null && !string.IsNullOrEmpty(x.InlineMessageId),
+                     ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
+            .ErrorIf(x => x.ChatId != null && x.ChatId.HasValue && x.MessageId == null && !string.IsNullOrEmpty(x.InlineMessageId),
+                     ValidationErrors.InlineMessageIdOrChatIdAndMessageId)
             // ValidationErrorsExtension needs to decide if its a PropertyExpression and TypedParameterExpression because
             // the erroring Property would always be Length instead of Text
-            .IsTrue(x => x.Text != null && x.Text.Length > 4096, ValidationErrors.TextTooLong);
+            .ErrorIf(x => x.Text != null && x.Text.Length > 4096, ValidationErrors.TextTooLong);
 
     public static ValidationResult<SetStickerPositionInSet> CreateValidation(this SetStickerPositionInSet value) =>
         new ValidationResult<SetStickerPositionInSet>(value).ValidateRequired(x => x.Position)
@@ -221,14 +224,14 @@ public static class ValidationResultFactory
                                                                                       .ValidateRequired(x => x.ChatId)
                                                                                       .ValidateRequired(x => x.Question)
                                                                                       .ValidateRequired(x => x.Options)
-                                                                                      .IsFalse(x => x.Question != null && x.Question.Length > 0 && x.Question.Length < 256,
-                                                                                          ValidationErrors.QuestionTooLong)
-                                                                                      .IsFalse(x => x.Options != null && x.Options.Count() > 1 && x.Options.Count() <= 10,
-                                                                                          ValidationErrors.InvalidOptionCount)
-                                                                                      .IsTrue(x => x.Type == PollType.Quiz && x.CorrectOptionId == null,
-                                                                                          ValidationErrors.CorrectOptionRequired)
-                                                                                      .IsTrue(x => x.OpenPeriod.HasValue && x.CloseDate.HasValue,
-                                                                                          ValidationErrors.OnlyOnePropertyCanBeSet);
+                                                                                      .ErrorUnless(x => x.Question != null && x.Question.Length > 0 && x.Question.Length < 256,
+                                                                                              ValidationErrors.QuestionTooLong)
+                                                                                      .ErrorUnless(x => x.Options != null && x.Options.Count() > 1 && x.Options.Count() <= 10,
+                                                                                              ValidationErrors.InvalidOptionCount)
+                                                                                      .ErrorIf(x => x.Type == PollType.Quiz && x.CorrectOptionId == null,
+                                                                                           ValidationErrors.CorrectOptionRequired)
+                                                                                      .ErrorIf(x => x.OpenPeriod.HasValue && x.CloseDate.HasValue,
+                                                                                           ValidationErrors.OnlyOnePropertyCanBeSet);
 
     public static ValidationResult<StopPoll> CreateValidation(this StopPoll value) =>
         new ValidationResult<StopPoll>(value).ValidateRequired(x => x.MessageId);
@@ -251,28 +254,28 @@ public static class ValidationResultFactory
 
     public static ValidationResult<GetGameHighScores> CreateValidation(this GetGameHighScores value) =>
         new ValidationResult<GetGameHighScores>(value).ValidateRequired(x => x.UserId)
-                                                      .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
-                                                              ValidationErrors.FieldRequired)
-                                                      .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
-                                                              ValidationErrors.FieldRequired);
-
-    public static ValidationResult<StopMessageLiveLocation> CreateValidation(this StopMessageLiveLocation value) =>
-        new ValidationResult<StopMessageLiveLocation>(value).IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
-                                                                    ValidationErrors.FieldRequired)
-                                                            .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
-                                                                    ValidationErrors.FieldRequired);
-
-    public static ValidationResult<EditMessageCaption> CreateValidation(this EditMessageCaption value) =>
-        new ValidationResult<EditMessageCaption>(value).IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
+                                                      .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
                                                                ValidationErrors.FieldRequired)
-                                                       .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
+                                                      .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
                                                                ValidationErrors.FieldRequired);
 
+    public static ValidationResult<StopMessageLiveLocation> CreateValidation(this StopMessageLiveLocation value) =>
+        new ValidationResult<StopMessageLiveLocation>(value).ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
+                                                                     ValidationErrors.FieldRequired)
+                                                            .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
+                                                                     ValidationErrors.FieldRequired);
+
+    public static ValidationResult<EditMessageCaption> CreateValidation(this EditMessageCaption value) =>
+        new ValidationResult<EditMessageCaption>(value).ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
+                                                                ValidationErrors.FieldRequired)
+                                                       .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
+                                                                ValidationErrors.FieldRequired);
+
     public static ValidationResult<EditMessageReplyMarkup> CreateValidation(this EditMessageReplyMarkup value) =>
-        new ValidationResult<EditMessageReplyMarkup>(value).IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
-                                                                   ValidationErrors.FieldRequired)
-                                                           .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
-                                                                   ValidationErrors.FieldRequired);
+        new ValidationResult<EditMessageReplyMarkup>(value).ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
+                                                                    ValidationErrors.FieldRequired)
+                                                           .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
+                                                                    ValidationErrors.FieldRequired);
 
     public static ValidationResult<AnswerCallbackQuery> CreateValidation(this AnswerCallbackQuery value) =>
         new ValidationResult<AnswerCallbackQuery>(value).ValidateRequired(x => x.CallbackQueryId);
@@ -419,7 +422,7 @@ public static class ValidationResultFactory
 
     public static ValidationResult<SetMyCommands> CreateValidation(this SetMyCommands value) => new ValidationResult<SetMyCommands>(value)
         .ValidateRequired(x => x.Commands)
-        .IsTrue(x => x.Commands != null && x.Commands.Count() > 100, ValidationErrors.CommandLimit);
+        .ErrorIf(x => x.Commands != null && x.Commands.Count() > 100, ValidationErrors.CommandLimit);
 
     public static ValidationResult<SendVenue> CreateValidation(this SendVenue value) => new ValidationResult<SendVenue>(value)
                                                                                         .ValidateRequired(x => x.ChatId)
@@ -432,10 +435,10 @@ public static class ValidationResultFactory
     {
         Uri uri = null;
         return new ValidationResult<SetWebhook>(value).ValidateRequired(x => x.Url)
-                                                      .IsFalse(x => Uri.TryCreate(x.Url, UriKind.Absolute, out uri),
-                                                               ValidationErrors.UrlInvalid)
-                                                      .IsFalse(x => uri == null || new[] { 443, 80, 88, 8443 }.Contains(new Uri(x.Url).Port),
-                                                               ValidationErrors.SupportedPortsWebhook);
+                                                      .ErrorUnless(x => Uri.TryCreate(x.Url, UriKind.Absolute, out uri),
+                                                                   ValidationErrors.UrlInvalid)
+                                                      .ErrorUnless(x => uri == null || new[] { 443, 80, 88, 8443 }.Contains(new Uri(x.Url).Port),
+                                                                   ValidationErrors.SupportedPortsWebhook);
     }
 
     public static ValidationResult<DeleteChatStickerSet> CreateValidation(this DeleteChatStickerSet value) =>
@@ -463,10 +466,10 @@ public static class ValidationResultFactory
 
     public static ValidationResult<EditMessageMedia> CreateValidation(this EditMessageMedia value) =>
         new ValidationResult<EditMessageMedia>(value).ValidateRequired(x => x.Media)
-                                                     .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
-                                                             ValidationErrors.FieldRequired)
-                                                     .IsTrue(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
-                                                             ValidationErrors.FieldRequired);
+                                                     .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.ChatId == null,
+                                                              ValidationErrors.FieldRequired)
+                                                     .ErrorIf(x => string.IsNullOrEmpty(x.InlineMessageId) && x.MessageId == null,
+                                                              ValidationErrors.FieldRequired);
 
     public static ValidationResult<SetStickerSetThumbnail> CreateValidation(this SetStickerSetThumbnail value) =>
         new ValidationResult<SetStickerSetThumbnail>(value).ValidateRequired(x => x.Name)
@@ -519,13 +522,10 @@ public static class ValidationResultFactory
 
     public static ValidationResult<CreateInvoiceLink> CreateValidation(this CreateInvoiceLink value) =>
         new ValidationResult<CreateInvoiceLink>(value).ValidateRequired(x => x.Title)
-                                                      .IsTrue(x => !string.IsNullOrEmpty(x.Title) &&
-                                                                   x.Title.Length >= 1 &&
-                                                                   x.Title.Length <= 32)
+                                                      .ErrorIf(x => x.Title != null && x.Title.Length > 32, ValidationErrors.TextTooLong)
                                                       .ValidateRequired(x => x.Description)
-                                                      .IsTrue(x => !string.IsNullOrEmpty(x.Description) &&
-                                                                   x.Description.Length >= 1 &&
-                                                                   x.Description.Length <= 255)
+                                                      .ErrorIf(x => x.Description != null && x.Description.Length > 255,
+                                                               ValidationErrors.TextTooLong)
                                                       .ValidateRequired(x => x.Payload)
                                                       .ValidateRequired(x => x.Currency)
                                                       .ValidateRequired(x => x.Prices);
@@ -535,14 +535,12 @@ public static class ValidationResultFactory
     public static ValidationResult<CreateForumTopic> CreateValidation(this CreateForumTopic value) =>
         new ValidationResult<CreateForumTopic>(value).ValidateRequired(x => x.ChatId)
                                                      .ValidateRequired(x => x.Name)
-                                                     .IsTrue(x => !string.IsNullOrEmpty(x.Name) &&
-                                                                  x.Name.Length > 0 &&
-                                                                  x.Name.Length <= 128);
+                                                     .ErrorIf(x => x.Name != null && x.Name.Length > 128, ValidationErrors.TextTooLong);
 
     public static ValidationResult<EditForumTopic> CreateValidation(this EditForumTopic value) =>
         new ValidationResult<EditForumTopic>(value).ValidateRequired(x => x.ChatId)
                                                    .ValidateRequired(x => x.MessageThreadId)
-                                                   .IsTrue(x => !string.IsNullOrEmpty(x.Name) && x.Name.Length > 0 && x.Name.Length <= 128);
+                                                   .ErrorIf(x => x.Name != null && x.Name.Length > 128, ValidationErrors.TextTooLong);
 
     public static ValidationResult<CloseForumTopic> CreateValidation(this CloseForumTopic value) =>
         new ValidationResult<CloseForumTopic>(value).ValidateRequired(x => x.ChatId)
@@ -563,9 +561,7 @@ public static class ValidationResultFactory
     public static ValidationResult<EditGeneralForumTopic> CreateValidation(this EditGeneralForumTopic value) =>
         new ValidationResult<EditGeneralForumTopic>(value).ValidateRequired(x => x.ChatId)
                                                           .ValidateRequired(x => x.Name)
-                                                          .IsTrue(x => !string.IsNullOrEmpty(x.Name) &&
-                                                                       x.Name.Length > 0 &&
-                                                                       x.Name.Length <= 128);
+                                                          .ErrorIf(x => x.Name != null && x.Name.Length > 128, ValidationErrors.TextTooLong);
 
     public static ValidationResult<CloseGeneralForumTopic> CreateValidation(this CloseGeneralForumTopic value) =>
         new ValidationResult<CloseGeneralForumTopic>(value).ValidateRequired(x => x.ChatId);
@@ -580,16 +576,16 @@ public static class ValidationResultFactory
         new ValidationResult<UnhideGeneralForumTopic>(value).ValidateRequired(x => x.ChatId);
 
     public static ValidationResult<SetMyDescription> CreateValidation(this SetMyDescription value) =>
-        new ValidationResult<SetMyDescription>(value).IsTrue(x => string.IsNullOrEmpty(x.Description) &&
-                                                                  x.Description != null &&
-                                                                  x.Description.Length < 513);
+        new ValidationResult<SetMyDescription>(value).ErrorIf(x => string.IsNullOrEmpty(x.Description) &&
+                                                                   x.Description != null &&
+                                                                   x.Description.Length < 513);
 
     public static ValidationResult<GetMyDescription> CreateValidation(this GetMyDescription value) => new(value);
 
     public static ValidationResult<SetMyShortDescription> CreateValidation(this SetMyShortDescription value) =>
-        new ValidationResult<SetMyShortDescription>(value).IsTrue(x => string.IsNullOrEmpty(x.ShortDescription) &&
-                                                                       x.ShortDescription != null &&
-                                                                       x.ShortDescription.Length < 121);
+        new ValidationResult<SetMyShortDescription>(value).ErrorIf(x => string.IsNullOrEmpty(x.ShortDescription) &&
+                                                                        x.ShortDescription != null &&
+                                                                        x.ShortDescription.Length < 121);
 
     public static ValidationResult<SetCustomEmojiStickerSetThumbnail> CreateValidation(this SetCustomEmojiStickerSetThumbnail value) =>
         new ValidationResult<SetCustomEmojiStickerSetThumbnail>(value).ValidateRequired(x => x.Name);
@@ -597,9 +593,7 @@ public static class ValidationResultFactory
     public static ValidationResult<SetStickerSetTitle> CreateValidation(this SetStickerSetTitle value) =>
         new ValidationResult<SetStickerSetTitle>(value).ValidateRequired(x => x.Name)
                                                        .ValidateRequired(x => x.Title)
-                                                       .IsTrue(x => !string.IsNullOrEmpty(x.Title) &&
-                                                                    x.Title.Length > 0 &&
-                                                                    x.Title.Length < 65);
+                                                       .ErrorIf(x => x.Title != null && x.Title.Length > 64, ValidationErrors.TextTooLong);
 
     public static ValidationResult<DeleteStickerSet> CreateValidation(this DeleteStickerSet value) =>
         new ValidationResult<DeleteStickerSet>(value).ValidateRequired(x => x.Name);
@@ -615,8 +609,8 @@ public static class ValidationResultFactory
         new ValidationResult<SetStickerMaskPosition>(value).ValidateRequired(x => x.Sticker);
 
     public static ValidationResult<SetMyName> CreateValidation(this SetMyName value) =>
-        new ValidationResult<SetMyName>(value).IsTrue(x => string.IsNullOrEmpty(x.Name) && x.Name != null && x.Name.Length <= 64,
-                                                      ValidationErrors.TextTooLong);
+        new ValidationResult<SetMyName>(value).ErrorIf(x => string.IsNullOrEmpty(x.Name) && x.Name != null && x.Name.Length <= 64,
+                                                       ValidationErrors.TextTooLong);
 
     public static ValidationResult<UnpinAllGeneralForumTopicMessages> CreateValidation(this UnpinAllGeneralForumTopicMessages value) =>
         new ValidationResult<UnpinAllGeneralForumTopicMessages>(value).ValidateRequired(x => x.ChatId);
@@ -634,10 +628,10 @@ public static class ValidationResultFactory
                                                     .ValidateRequired(x => x.FromChatId)
                                                     .ValidateRequired(x => x.MessageIds);
 
-    public static ValidationResult<CopyMessages> CreateValidation(this CopyMessages value) =>
-        new ValidationResult<CopyMessages>(value).ValidateRequired(x => x.ChatId)
-                                                 .ValidateRequired(x => x.FromChatId)
-                                                 .ValidateRequired(x => x.MessageIds);
+    public static ValidationResult<CopyMessages> CreateValidation(this CopyMessages value) => new ValidationResult<CopyMessages>(value)
+        .ValidateRequired(x => x.ChatId)
+        .ValidateRequired(x => x.FromChatId)
+        .ValidateRequired(x => x.MessageIds);
 
     public static ValidationResult<GetUserChatBoosts> CreateValidation(this GetUserChatBoosts value) =>
         new ValidationResult<GetUserChatBoosts>(value).ValidateRequired(x => x.UserId)
@@ -653,9 +647,9 @@ public static class ValidationResultFactory
         new ValidationResult<RefundStarPayment>(value).ValidateRequired(x => x.UserId)
                                                       .ValidateRequired(x => x.TelegramPaymentChargeId);
 
-    public static ValidationResult<SendPaidMedia> CreateValidation(this SendPaidMedia value) =>
-        new ValidationResult<SendPaidMedia>(value).ValidateRequired(x => x.StarCount)
-                                                  .ValidateRequired(x => x.Media);
+    public static ValidationResult<SendPaidMedia> CreateValidation(this SendPaidMedia value) => new ValidationResult<SendPaidMedia>(value)
+        .ValidateRequired(x => x.StarCount)
+        .ValidateRequired(x => x.Media);
 
     public static ValidationResult<CreateChatSubscriptionInviteLink> CreateValidation(this CreateChatSubscriptionInviteLink value) =>
         new ValidationResult<CreateChatSubscriptionInviteLink>(value).ValidateRequired(x => x.ChatId)
@@ -682,10 +676,10 @@ public static class ValidationResultFactory
                                                               .ValidateRequired(x => x.Result);
 
     public static ValidationResult<SendGift> CreateValidation(this SendGift value) => new ValidationResult<SendGift>(value)
-                                                                                      .IsFalse(x => x.ChatId == null && x.UserId == null,
-                                                                                              ValidationErrors.FieldRequired)
-                                                                                      .IsFalse(x => x.ChatId != null && x.UserId != null,
-                                                                                              ValidationErrors.OnlyOnePropertyCanBeSet)
+                                                                                      .ErrorIf(x => x.ChatId == null && x.UserId == null,
+                                                                                           ValidationErrors.FieldRequired)
+                                                                                      .ErrorIf(x => x.ChatId != null && x.UserId != null,
+                                                                                           ValidationErrors.OnlyOnePropertyCanBeSet)
                                                                                       .ValidateRequired(x => x.GiftId);
 
     public static ValidationResult<VerifyUser> CreateValidation(this VerifyUser value) =>
@@ -699,4 +693,102 @@ public static class ValidationResultFactory
 
     public static ValidationResult<RemoveChatVerification> CreateValidation(this RemoveChatVerification value) =>
         new ValidationResult<RemoveChatVerification>(value).ValidateRequired(x => x.ChatId);
+
+    public static ValidationResult<GiftPremiumSubscription> CreateValidation(this GiftPremiumSubscription value) =>
+        new ValidationResult<GiftPremiumSubscription>(value).ValidateRequired(x => x.UserId)
+                                                            .ValidateRequired(x => x.MonthCount)
+                                                            .ValidateRequired(x => x.StarCount);
+
+    public static ValidationResult<ReadBusinessMessage> CreateValidation(this ReadBusinessMessage value) =>
+        new ValidationResult<ReadBusinessMessage>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.MessageId);
+
+    public static ValidationResult<DeleteBusinessMessages> CreateValidation(this DeleteBusinessMessages value) =>
+        new ValidationResult<DeleteBusinessMessages>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                           .ValidateRequired(x => x.MessageIds);
+
+    public static ValidationResult<SetBusinessAccountName> CreateValidation(this SetBusinessAccountName value) =>
+        new ValidationResult<SetBusinessAccountName>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                            .ValidateRequired(x => x.FirstName)
+                                                            .ErrorIf(x => x.FirstName != null && x.FirstName.Length > 64, ValidationErrors.TextTooLong);
+
+    public static ValidationResult<SetBusinessAccountUsername> CreateValidation(this SetBusinessAccountUsername value) =>
+        new ValidationResult<SetBusinessAccountUsername>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                                .ErrorIf(x => x.Username != null && x.Username.Length > 32, ValidationErrors.TextTooLong);
+
+    public static ValidationResult<SetBusinessAccountBio> CreateValidation(this SetBusinessAccountBio value) =>
+        new ValidationResult<SetBusinessAccountBio>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                           .ErrorIf(x => x.Bio != null && x.Bio.Length > 140, ValidationErrors.TextTooLong);
+
+    public static ValidationResult<SetBusinessAccountProfilePhoto> CreateValidation(this SetBusinessAccountProfilePhoto value) =>
+        new ValidationResult<SetBusinessAccountProfilePhoto>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.Photo);
+
+    public static ValidationResult<RemoveBusinessAccountProfilePhoto> CreateValidation(this RemoveBusinessAccountProfilePhoto value) =>
+        new ValidationResult<RemoveBusinessAccountProfilePhoto>(value)
+            .ValidateRequired(x => x.BusinessConnectionId);
+
+    public static ValidationResult<SetBusinessAccountGiftSettings> CreateValidation(this SetBusinessAccountGiftSettings value) =>
+        new ValidationResult<SetBusinessAccountGiftSettings>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.ShowGiftButton)
+            .ValidateRequired(x => x.AcceptedGiftTypes);
+
+    public static ValidationResult<AnswerWebAppQuery> CreateValidation(this AnswerWebAppQuery value) =>
+        new ValidationResult<AnswerWebAppQuery>(value).ValidateRequired(x => x.WebAppQueryId)
+                                                      .ValidateRequired(x => x.Type);
+
+    public static ValidationResult<GetBusinessConnection> CreateValidation(this GetBusinessConnection value) =>
+        new ValidationResult<GetBusinessConnection>(value).ValidateRequired(x => x.BusinessConnectionId);
+
+    public static ValidationResult<GetMyCommands> CreateValidation(this GetMyCommands value) =>
+        new ValidationResult<GetMyCommands>(value);
+
+    public static ValidationResult<DeleteMyCommands> CreateValidation(this DeleteMyCommands value) =>
+        new ValidationResult<DeleteMyCommands>(value);
+
+    public static ValidationResult<GetMyName> CreateValidation(this GetMyName value) => new ValidationResult<GetMyName>(value);
+
+    public static ValidationResult<GetMyShortDescription> CreateValidation(this GetMyShortDescription value) =>
+        new ValidationResult<GetMyShortDescription>(value);
+
+    public static ValidationResult<GetBusinessAccountGifts> CreateValidation(this GetBusinessAccountGifts value) =>
+        new ValidationResult<GetBusinessAccountGifts>(value).ValidateRequired(x => x.BusinessConnectionId);
+
+    public static ValidationResult<GetBusinessAccountStarBalance> CreateValidation(this GetBusinessAccountStarBalance value) =>
+        new ValidationResult<GetBusinessAccountStarBalance>(value).ValidateRequired(x => x.BusinessConnectionId);
+
+    public static ValidationResult<TransferBusinessAccountStars> CreateValidation(this TransferBusinessAccountStars value) =>
+        new ValidationResult<TransferBusinessAccountStars>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                                 .ValidateRequired(x => x.StarCount);
+
+    public static ValidationResult<ConvertGiftToStars> CreateValidation(this ConvertGiftToStars value) =>
+        new ValidationResult<ConvertGiftToStars>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                        .ValidateRequired(x => x.OwnedGiftId);
+
+    public static ValidationResult<UpgradeGift> CreateValidation(this UpgradeGift value) =>
+        new ValidationResult<UpgradeGift>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                 .ValidateRequired(x => x.OwnedGiftId);
+
+    public static ValidationResult<TransferGift> CreateValidation(this TransferGift value) =>
+        new ValidationResult<TransferGift>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                  .ValidateRequired(x => x.OwnedGiftId)
+                                                  .ValidateRequired(x => x.NewOwnerChatId);
+
+    public static ValidationResult<PostStory> CreateValidation(this PostStory value) =>
+        new ValidationResult<PostStory>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                               .ValidateRequired(x => x.Content)
+                                               .ValidateRequired(x => x.ActivePeriod);
+
+    public static ValidationResult<EditStory> CreateValidation(this EditStory value) =>
+        new ValidationResult<EditStory>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                               .ValidateRequired(x => x.StoryId)
+                                               .ValidateRequired(x => x.Content);
+
+    public static ValidationResult<DeleteStory> CreateValidation(this DeleteStory value) =>
+        new ValidationResult<DeleteStory>(value).ValidateRequired(x => x.BusinessConnectionId)
+                                                 .ValidateRequired(x => x.StoryId);
 }

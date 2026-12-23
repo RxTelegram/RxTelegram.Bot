@@ -22,7 +22,7 @@ public class CreateChatSubscriptionInviteLink : BaseRequest
     public int SubscriptionPeriod { get; set; }
 
     /// <summary>
-    /// The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-2500
+    /// The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000
     /// </summary>
     public int SubscriptionPrice { get; set; }
 
