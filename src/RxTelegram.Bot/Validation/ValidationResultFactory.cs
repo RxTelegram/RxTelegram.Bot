@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using RxTelegram.Bot.Interface.BaseTypes.Checklists;
 using RxTelegram.Bot.Interface.BaseTypes.Enums;
 using RxTelegram.Bot.Interface.BaseTypes.InputMedia;
 using RxTelegram.Bot.Interface.BaseTypes.Requests;
@@ -226,7 +227,7 @@ public static class ValidationResultFactory
                                                                                       .ValidateRequired(x => x.Options)
                                                                                       .ErrorUnless(x => x.Question != null && x.Question.Length > 0 && x.Question.Length < 256,
                                                                                               ValidationErrors.QuestionTooLong)
-                                                                                      .ErrorUnless(x => x.Options != null && x.Options.Count() > 1 && x.Options.Count() <= 10,
+                                                                                      .ErrorUnless(x => x.Options != null && x.Options.Count() > 1 && x.Options.Count() <= 12,
                                                                                               ValidationErrors.InvalidOptionCount)
                                                                                       .ErrorIf(x => x.Type == PollType.Quiz && x.CorrectOptionId == null,
                                                                                            ValidationErrors.CorrectOptionRequired)
@@ -791,4 +792,31 @@ public static class ValidationResultFactory
     public static ValidationResult<DeleteStory> CreateValidation(this DeleteStory value) =>
         new ValidationResult<DeleteStory>(value).ValidateRequired(x => x.BusinessConnectionId)
                                                  .ValidateRequired(x => x.StoryId);
+
+    public static ValidationResult<SendChecklist> CreateValidation(this SendChecklist value) =>
+        new ValidationResult<SendChecklist>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.Checklist)
+            .ErrorIf(x => x.Checklist != null && string.IsNullOrEmpty(x.Checklist.Title), ValidationErrors.FieldRequired)
+            .ErrorIf(x => x.Checklist != null && !HasValidTaskCount(x.Checklist), ValidationErrors.InvalidChecklistTaskCount)
+            .ErrorIf(x => x.Checklist != null && !HasValidTasks(x.Checklist), ValidationErrors.InvalidChecklistTask);
+
+    public static ValidationResult<EditMessageChecklist> CreateValidation(this EditMessageChecklist value) =>
+        new ValidationResult<EditMessageChecklist>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.MessageId)
+            .ValidateRequired(x => x.Checklist)
+            .ErrorIf(x => x.Checklist != null && string.IsNullOrEmpty(x.Checklist.Title), ValidationErrors.FieldRequired)
+            .ErrorIf(x => x.Checklist != null && !HasValidTaskCount(x.Checklist), ValidationErrors.InvalidChecklistTaskCount)
+            .ErrorIf(x => x.Checklist != null && !HasValidTasks(x.Checklist), ValidationErrors.InvalidChecklistTask);
+
+    private static bool HasValidTaskCount(InputChecklist checklist) => checklist.Tasks is { Count: >= 1 and <= 30 };
+
+    // lengths are not checked: the limits apply after entities parsing
+    private static bool HasValidTasks(InputChecklist checklist) =>
+        checklist.Tasks == null ||
+        checklist.Tasks.All(task => task != null && task.Id > 0 && !string.IsNullOrEmpty(task.Text)) &&
+        checklist.Tasks.Select(task => task.Id).Distinct().Count() == checklist.Tasks.Count;
 }

@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.Checklists;
 using System;
 using System.Collections.Generic;
 using RxTelegram.Bot.Interface.BaseTypes.Gifts;
@@ -466,4 +467,24 @@ public class Message
     /// Optional. Inline keyboard attached to the message
     /// </summary>
     public InlineKeyboardMarkup ReplyMarkup { get; set; }
+
+    /// <summary>
+    /// Optional. Message is a checklist
+    /// </summary>
+    public Checklist Checklist { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: some tasks in a checklist were marked as done or not done
+    /// </summary>
+    public ChecklistTasksDone ChecklistTasksDone { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: tasks were added to a checklist
+    /// </summary>
+    public ChecklistTasksAdded ChecklistTasksAdded { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: the price for paid messages in the corresponding direct messages chat of a channel has changed
+    /// </summary>
+    public DirectMessagePriceChanged DirectMessagePriceChanged { get; set; }
 }

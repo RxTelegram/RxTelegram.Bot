@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.Checklists;
 using System.Collections.Generic;
 using RxTelegram.Bot.Interface.Games;
 using RxTelegram.Bot.Interface.Giveaway;
@@ -130,4 +131,9 @@ public class ExternalReplyInfo
     /// Optional. Message is a venue, information about the venue
     /// </summary>
     public Venue Venue { get; set; }
+
+    /// <summary>
+    /// Optional. Message is a checklist
+    /// </summary>
+    public Checklist Checklist { get; set; }
 }

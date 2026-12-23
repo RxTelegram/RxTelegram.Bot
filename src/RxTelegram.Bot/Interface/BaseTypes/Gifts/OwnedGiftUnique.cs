@@ -51,4 +51,9 @@ public class OwnedGiftUnique : OwnedGift
     /// omitted if the bot cannot transfer the gift
     /// </summary>
     public int? TransferStarCount { get; set; }
+
+    /// <summary>
+    /// Optional. Point in time when the gift can be transferred. If it is in the past, then the gift can be transferred now
+    /// </summary>
+    public DateTime? NextTransferDate { get; set; }
 }

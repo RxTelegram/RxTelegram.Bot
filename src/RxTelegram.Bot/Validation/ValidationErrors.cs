@@ -63,9 +63,9 @@ public enum ValidationErrors
     QuestionTooLong,
 
     /// <summary>
-    /// Indicates that only two of ten options are allowed.
+    /// Indicates that only two to twelve options are allowed.
     /// </summary>
-    [ValidationErrorsString("Only two to ten Options are allowed")]
+    [ValidationErrorsString("Only two to twelve Options are allowed")]
     InvalidOptionCount,
 
     /// <summary>
@@ -85,6 +85,18 @@ public enum ValidationErrors
     /// </summary>
     [ValidationErrorsString("At most 100 commands can be specified.")]
     CommandLimit,
+
+    /// <summary>
+    /// Indicates that a checklist needs 1 to 30 tasks.
+    /// </summary>
+    [ValidationErrorsString("A checklist needs 1 to 30 tasks")]
+    InvalidChecklistTaskCount,
+
+    /// <summary>
+    /// Indicates that a checklist task has no text or no unique positive id.
+    /// </summary>
+    [ValidationErrorsString("Every checklist task needs a text and a unique positive id")]
+    InvalidChecklistTask,
 
     /// <summary>
     /// Indicates that the given url is invalid
