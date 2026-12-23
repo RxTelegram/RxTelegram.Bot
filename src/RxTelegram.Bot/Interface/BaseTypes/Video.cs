@@ -46,4 +46,9 @@ public class Video : FileBase
     /// Optional. Mime type of a file as defined by sender
     /// </summary>
     public string MimeType { get; set; }
+
+    /// <summary>
+    /// Optional. List of available qualities of the video
+    /// </summary>
+    public List<VideoQuality> Qualities { get; set; }
 }

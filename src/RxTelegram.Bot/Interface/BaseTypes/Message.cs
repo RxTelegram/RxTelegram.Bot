@@ -538,4 +538,14 @@ public class Message
     /// Optional. Service message: upgrade of a gift was purchased after the gift was sent
     /// </summary>
     public GiftInfo GiftUpgradeSent { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: the chat owner left the chat
+    /// </summary>
+    public ChatOwnerLeft ChatOwnerLeft { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: the chat owner has changed
+    /// </summary>
+    public ChatOwnerChanged ChatOwnerChanged { get; set; }
 }

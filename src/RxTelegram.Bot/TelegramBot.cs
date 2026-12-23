@@ -1759,4 +1759,27 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     public Task<Story> RepostStory(RepostStory repostStory, CancellationToken cancellationToken = default) =>
         Post<Story>("repostStory", repostStory, cancellationToken);
+
+    /// <summary>
+    /// Returns the list of profile audios of a user.
+    /// </summary>
+    /// <param name="getUserProfileAudios">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<UserProfileAudios> GetUserProfileAudios(GetUserProfileAudios getUserProfileAudios, CancellationToken cancellationToken = default) =>
+        Post<UserProfileAudios>("getUserProfileAudios", getUserProfileAudios, cancellationToken);
+
+    /// <summary>
+    /// Changes the profile photo of the bot.
+    /// </summary>
+    /// <param name="setMyProfilePhoto">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<bool> SetMyProfilePhoto(SetMyProfilePhoto setMyProfilePhoto, CancellationToken cancellationToken = default) =>
+        Post<bool>("setMyProfilePhoto", setMyProfilePhoto, cancellationToken);
+
+    /// <summary>
+    /// Removes the profile photo of the bot.
+    /// </summary>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<bool> RemoveMyProfilePhoto(CancellationToken cancellationToken = default) =>
+        Get<bool>("removeMyProfilePhoto", cancellationToken: cancellationToken);
 }

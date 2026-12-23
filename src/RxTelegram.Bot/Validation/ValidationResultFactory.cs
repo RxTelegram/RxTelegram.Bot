@@ -849,4 +849,10 @@ public static class ValidationResultFactory
             .ValidateRequired(x => x.ChatId)
             .ValidateRequired(x => x.Text)
             .ErrorIf(x => x.DraftId == 0, ValidationErrors.FieldRequired);
+
+    public static ValidationResult<GetUserProfileAudios> CreateValidation(this GetUserProfileAudios value) =>
+        new ValidationResult<GetUserProfileAudios>(value).ValidateRequired(x => x.UserId);
+
+    public static ValidationResult<SetMyProfilePhoto> CreateValidation(this SetMyProfilePhoto value) =>
+        new ValidationResult<SetMyProfilePhoto>(value).ValidateRequired(x => x.Photo);
 }

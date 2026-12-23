@@ -59,4 +59,9 @@ public class UniqueGift
     /// Optional. The color scheme that can be used by the gift's owner
     /// </summary>
     public UniqueGiftColors Colors { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the gift was used to craft another gift and isn't available anymore
+    /// </summary>
+    public bool? IsBurned { get; set; }
 }

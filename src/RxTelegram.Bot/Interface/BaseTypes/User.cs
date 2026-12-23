@@ -75,4 +75,9 @@ public class User
     /// Optional. True, if the bot has forum topic mode enabled in private chats; returned only in getMe
     /// </summary>
     public bool? HasTopicsEnabled { get; set; }
+
+    /// <summary>
+    /// Optional. True, if users can create and delete topics in private chats with the bot; returned only in getMe
+    /// </summary>
+    public bool? AllowsUsersToCreateTopics { get; set; }
 }
