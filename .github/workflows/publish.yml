@@ -35,6 +35,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: test
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # NuGet trusted publishing
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,7 +58,13 @@ jobs:
         run: dotnet build /warnaserror --configuration Release /p:Version=${VERSION}
       - name: Pack
         run: dotnet pack --configuration Release /p:Version=${VERSION} --no-build --output .
+      # the temporary key is only valid for one hour, so request it right before pushing
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ${{ secrets.NUGET_USER }} # nuget.org profile name, not the e-mail address
       - name: Push nuget to nuget.org
-        run: dotnet nuget push RxTelegram.Bot.*.nupkg -k ${{secrets.NUGET_API_KEY}} -s https://api.nuget.org/v3/index.json
+        run: dotnet nuget push RxTelegram.Bot.*.nupkg -k ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
       - name: Publish release
         uses: ghalactic/github-release-from-tag@v5
