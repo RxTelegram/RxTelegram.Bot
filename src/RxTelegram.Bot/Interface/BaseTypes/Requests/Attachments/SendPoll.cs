@@ -78,7 +78,7 @@ public class SendPoll : BaseRequest, IProtectContent, IAllowPaidBroadcast
     /// <summary>
     /// Mode for parsing entities in the explanation. See formatting options for more details.
     /// </summary>
-    public ParseMode ExplanationParseMode { get; set; }
+    public ParseMode? ExplanationParseMode { get; set; }
 
     /// <summary>
     /// Amount of time in seconds the poll will be active after creation, 5-600. Can't be used together with close_date.

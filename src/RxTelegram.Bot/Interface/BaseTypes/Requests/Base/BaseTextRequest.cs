@@ -4,5 +4,5 @@ namespace RxTelegram.Bot.Interface.BaseTypes.Requests.Base;
 
 public abstract class BaseTextRequest : BaseRequest
 {
-    public ParseMode ParseMode { get; set; }
+    public ParseMode? ParseMode { get; set; }
 }

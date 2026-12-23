@@ -44,7 +44,7 @@ public class InputMediaAudio : BaseInputMedia
     ///     Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic,
     ///     fixed-width text or inline URLs in the media caption.
     /// </summary>
-    public ParseMode ParseMode { get; set; }
+    public ParseMode? ParseMode { get; set; }
 
     /// <summary>
     ///     Optional. Duration of the audio in seconds

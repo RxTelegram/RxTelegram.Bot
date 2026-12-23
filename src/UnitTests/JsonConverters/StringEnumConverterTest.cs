@@ -33,7 +33,7 @@ public class StringEnumConverterTest : BaseConverterTest
 
         var json = JsonConvert.SerializeObject(objectToSerialize, JsonSerializerSettings);
         Assert.That(json, Is.Not.Null);
-        Assert.That(json.Contains("markdown"), Is.True);
+        Assert.That(json.Contains("\"Markdown\""), Is.True);
     }
 
     [Test]

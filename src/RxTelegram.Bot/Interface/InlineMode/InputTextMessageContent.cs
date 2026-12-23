@@ -19,7 +19,7 @@ public class InputTextMessageContent: InputMessageContent
     /// Optional. Send Markdown or HTML, if you want Telegram apps to show bold, italic, fixed-width text
     /// or inline URLs in your bot's message.
     /// </summary>
-    public ParseMode ParseMode { get; set; }
+    public ParseMode? ParseMode { get; set; }
 
     /// <summary>
     /// List of special entities that appear in message text, which can be specified instead of parse_mode
