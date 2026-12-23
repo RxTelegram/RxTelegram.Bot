@@ -143,4 +143,9 @@ public class Update
     /// Optional. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
     /// </summary>
     public ChatBoostRemoved RemovedChatBoost { get; set; }
+
+    /// <summary>
+    /// Optional. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
+    /// </summary>
+    public ManagedBotUpdated ManagedBot { get; set; }
 }

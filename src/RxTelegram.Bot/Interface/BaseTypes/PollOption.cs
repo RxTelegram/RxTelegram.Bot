@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace RxTelegram.Bot.Interface.BaseTypes;
@@ -21,4 +22,24 @@ public class PollOption
     /// Number of users that voted for this option
     /// </summary>
     public int VoterCount { get; set; }
+
+    /// <summary>
+    /// Unique identifier of the option, persistent on option addition and deletion
+    /// </summary>
+    public string PersistentId { get; set; }
+
+    /// <summary>
+    /// Optional. User who added the option; omitted if the option wasn't added by a user
+    /// </summary>
+    public User AddedByUser { get; set; }
+
+    /// <summary>
+    /// Optional. Chat that added the option; omitted if the option wasn't added by a chat
+    /// </summary>
+    public Chat AddedByChat { get; set; }
+
+    /// <summary>
+    /// Optional. Point in time when the option was added
+    /// </summary>
+    public DateTime? AdditionDate { get; set; }
 }

@@ -1790,4 +1790,28 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     public Task<bool> SetChatMemberTag(SetChatMemberTag setChatMemberTag, CancellationToken cancellationToken = default) =>
         Post<bool>("setChatMemberTag", setChatMemberTag, cancellationToken);
+
+    /// <summary>
+    /// Returns the token of a managed bot.
+    /// </summary>
+    /// <param name="getManagedBotToken">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<string> GetManagedBotToken(GetManagedBotToken getManagedBotToken, CancellationToken cancellationToken = default) =>
+        Post<string>("getManagedBotToken", getManagedBotToken, cancellationToken);
+
+    /// <summary>
+    /// Revokes the current token of a managed bot and generates a new one.
+    /// </summary>
+    /// <param name="replaceManagedBotToken">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<string> ReplaceManagedBotToken(ReplaceManagedBotToken replaceManagedBotToken, CancellationToken cancellationToken = default) =>
+        Post<string>("replaceManagedBotToken", replaceManagedBotToken, cancellationToken);
+
+    /// <summary>
+    /// Stores a keyboard button that can be used by a user within a Mini App.
+    /// </summary>
+    /// <param name="savePreparedKeyboardButton">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<PreparedKeyboardButton> SavePreparedKeyboardButton(SavePreparedKeyboardButton savePreparedKeyboardButton, CancellationToken cancellationToken = default) =>
+        Post<PreparedKeyboardButton>("savePreparedKeyboardButton", savePreparedKeyboardButton, cancellationToken);
 }

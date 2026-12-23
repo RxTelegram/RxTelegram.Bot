@@ -52,4 +52,9 @@ public class KeyboardButton
     /// Optional. Style of the button. If omitted, an app-specific style is used
     /// </summary>
     public ButtonStyle? Style { get; set; }
+
+    /// <summary>
+    /// Optional. If specified, pressing the button asks the user to create a bot that will be managed by the current bot; private chats only
+    /// </summary>
+    public KeyboardButtonRequestManagedBot RequestManagedBot { get; set; }
 }

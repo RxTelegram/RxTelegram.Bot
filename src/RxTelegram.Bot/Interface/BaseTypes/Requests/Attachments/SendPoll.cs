@@ -64,12 +64,6 @@ public class SendPoll : BaseRequest, IProtectContent, IAllowPaidBroadcast
     public bool? AllowsMultipleAnswers { get; set; }
 
     /// <summary>
-    /// Optional
-    /// 0-based identifier of the correct answer option, required for polls in quiz mode
-    /// </summary>
-    public int? CorrectOptionId { get; set; }
-
-    /// <summary>
     /// Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters
     /// with at most 2 line feeds after entities parsing
     /// </summary>
@@ -133,6 +127,46 @@ public class SendPoll : BaseRequest, IProtectContent, IAllowPaidBroadcast
     /// The relevant Stars will be withdrawn from the bot's balance
     /// </summary>
     public bool? AllowPaidBroadcast { get; set; }
+
+    /// <summary>
+    /// 0-based identifiers of the correct answer options; required for polls in quiz mode
+    /// </summary>
+    public IEnumerable<int> CorrectOptionIds { get; set; }
+
+    /// <summary>
+    /// Pass True if the poll allows to change the chosen answer options
+    /// </summary>
+    public bool? AllowsRevoting { get; set; }
+
+    /// <summary>
+    /// Pass True if the poll options must be shown in random order
+    /// </summary>
+    public bool? ShuffleOptions { get; set; }
+
+    /// <summary>
+    /// Pass True if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
+    /// </summary>
+    public bool? AllowAddingOptions { get; set; }
+
+    /// <summary>
+    /// Pass True if poll results must be shown only after the poll closes
+    /// </summary>
+    public bool? HideResultsUntilCloses { get; set; }
+
+    /// <summary>
+    /// Description of the poll, 0-1024 characters after entities parsing
+    /// </summary>
+    public string Description { get; set; }
+
+    /// <summary>
+    /// Mode for parsing entities in the description
+    /// </summary>
+    public ParseMode? DescriptionParseMode { get; set; }
+
+    /// <summary>
+    /// Special entities that appear in the description
+    /// </summary>
+    public IEnumerable<MessageEntity> DescriptionEntities { get; set; }
 
     protected override IValidationResult Validate() => this.CreateValidation();
 }

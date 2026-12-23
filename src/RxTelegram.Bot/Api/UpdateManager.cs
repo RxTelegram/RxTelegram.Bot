@@ -54,6 +54,10 @@ public class UpdateManager : IUpdateManager
 
     public IObservable<ChatBoostRemoved> RemovedChatBoost => _chatBoostRemoved;
 
+    public IObservable<ManagedBotUpdated> ManagedBot => _managedBot;
+
+    private readonly Observable<ManagedBotUpdated> _managedBot;
+
     public IObservable<MessageReactionUpdated> MessageReaction => _messageReaction;
 
     public IObservable<MessageReactionCountUpdated> MessageReactionCount => _messageReactionCount;
@@ -102,6 +106,7 @@ public class UpdateManager : IUpdateManager
                                   .ToDictionary(updateType => new UpdateTypeWrapper<UpdateType?>(updateType), _ => new List<object>());
         _chatBoostUpdated = new Observable<ChatBoostUpdated>(UpdateType.ChatBoost, this);
         _chatBoostRemoved = new Observable<ChatBoostRemoved>(UpdateType.RemovedChatBoost, this);
+        _managedBot = new Observable<ManagedBotUpdated>(UpdateType.ManagedBot, this);
         _chatJoinRequest = new Observable<ChatJoinRequest>(UpdateType.ChatJoinRequest, this);
         _chatMember = new Observable<ChatMemberUpdated>(UpdateType.ChatMember, this);
         _myChatMember = new Observable<ChatMemberUpdated>(UpdateType.MyChatMember, this);
@@ -217,6 +222,7 @@ public class UpdateManager : IUpdateManager
                                    update => OnNext(UpdateType.ChatJoinRequest, update.ChatJoinRequest),
                                    update => OnNext(UpdateType.ChatBoost, update.ChatBoost),
                                    update => OnNext(UpdateType.RemovedChatBoost, update.RemovedChatBoost),
+                                   update => OnNext(UpdateType.ManagedBot, update.ManagedBot),
                                };
 
         foreach (var update in updates)
@@ -418,6 +424,7 @@ public class UpdateManager : IUpdateManager
     public IAsyncEnumerable<ChatBoostUpdated> ChatBoostEnumerable() => _chatBoostUpdated.ToAsyncEnumerable();
 
     public IAsyncEnumerable<ChatBoostRemoved> RemovedChatBoostEnumerable() => _chatBoostRemoved.ToAsyncEnumerable();
+    public IAsyncEnumerable<ManagedBotUpdated> ManagedBotEnumerable() => _managedBot.ToAsyncEnumerable();
 
     public IAsyncEnumerable<MessageReactionUpdated> MessageReactionEnumerable() => _messageReaction.ToAsyncEnumerable();
 

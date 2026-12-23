@@ -80,4 +80,9 @@ public class User
     /// Optional. True, if users can create and delete topics in private chats with the bot; returned only in getMe
     /// </summary>
     public bool? AllowsUsersToCreateTopics { get; set; }
+
+    /// <summary>
+    /// Optional. True, if other bots can be created to be controlled by the bot; returned only in getMe
+    /// </summary>
+    public bool? CanManageBots { get; set; }
 }

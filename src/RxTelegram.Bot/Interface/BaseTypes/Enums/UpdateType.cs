@@ -38,5 +38,7 @@ public enum UpdateType
 
     ChatBoost,
 
-    RemovedChatBoost
+    RemovedChatBoost,
+
+    ManagedBot
 }
