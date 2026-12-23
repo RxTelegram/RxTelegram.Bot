@@ -46,7 +46,8 @@ internal class ReactiveProperty<T>() : ISubject<T>, IDisposable
         {
             ThrowIfDisposed();
             _error = error;
-            Current = default;
+            _current = default; // the Current setter would mark it as a value again
+            HasValue = false;
             foreach (var observer in _observers.ToArray())
             {
                 try
