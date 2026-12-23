@@ -830,4 +830,23 @@ public static class ValidationResultFactory
             .ValidateRequired(x => x.ChatId)
             .ValidateRequired(x => x.MessageId)
             .ErrorIf(x => x.Comment != null && x.Comment.Length > 128, ValidationErrors.TextTooLong);
+
+    public static ValidationResult<GetUserGifts> CreateValidation(this GetUserGifts value) =>
+        new ValidationResult<GetUserGifts>(value).ValidateRequired(x => x.UserId);
+
+    public static ValidationResult<GetChatGifts> CreateValidation(this GetChatGifts value) =>
+        new ValidationResult<GetChatGifts>(value).ValidateRequired(x => x.ChatId);
+
+    public static ValidationResult<RepostStory> CreateValidation(this RepostStory value) =>
+        new ValidationResult<RepostStory>(value)
+            .ValidateRequired(x => x.BusinessConnectionId)
+            .ValidateRequired(x => x.FromChatId)
+            .ValidateRequired(x => x.FromStoryId)
+            .ValidateRequired(x => x.ActivePeriod);
+
+    public static ValidationResult<SendMessageDraft> CreateValidation(this SendMessageDraft value) =>
+        new ValidationResult<SendMessageDraft>(value)
+            .ValidateRequired(x => x.ChatId)
+            .ValidateRequired(x => x.Text)
+            .ErrorIf(x => x.DraftId == 0, ValidationErrors.FieldRequired);
 }

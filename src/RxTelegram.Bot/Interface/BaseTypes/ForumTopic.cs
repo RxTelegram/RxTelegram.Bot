@@ -24,4 +24,9 @@ public class ForumTopic
     /// Optional. Unique identifier of the custom emoji shown as the topic icon
     /// </summary>
     public string IconCustomEmojiId { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be changed by the bot
+    /// </summary>
+    public bool? IsNameImplicit { get; set; }
 }

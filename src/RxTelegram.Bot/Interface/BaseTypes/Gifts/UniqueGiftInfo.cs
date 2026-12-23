@@ -15,7 +15,8 @@ public class UniqueGiftInfo
 
     /// <summary>
     /// Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts,
-    /// “transfer” for gifts transferred from other users or channels, or “resale” for gifts bought from other users.
+    /// “transfer” for gifts transferred from other users or channels, “resale” for gifts bought from other users, “gifted_upgrade” for upgrades purchased after the gift was sent,
+    /// or “offer” for gifts bought or sold through gift purchase offers.
     /// </summary>
     public UniqueGiftOrigin Origin { get; set; }
 
@@ -32,12 +33,17 @@ public class UniqueGiftInfo
     public int? TransferStarCount { get; set; }
 
     /// <summary>
-    /// Optional. For gifts bought from other users, the price paid for the gift
-    /// </summary>
-    public int? LastResaleStarCount { get; set; }
-
-    /// <summary>
     /// Optional. Point in time when the gift can be transferred. If it is in the past, then the gift can be transferred now
     /// </summary>
     public DateTime? NextTransferDate { get; set; }
+
+    /// <summary>
+    /// Optional. For gifts bought from other users, the currency of the payment: “XTR” for Telegram Stars or “TON” for TON grams
+    /// </summary>
+    public string LastResaleCurrency { get; set; }
+
+    /// <summary>
+    /// Optional. For gifts bought from other users, the price paid in either Telegram Stars or nanograms
+    /// </summary>
+    public long? LastResaleAmount { get; set; }
 }

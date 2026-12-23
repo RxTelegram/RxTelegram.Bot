@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.BaseTypes;
 
 namespace RxTelegram.Bot.Interface.Stickers;
@@ -41,4 +42,34 @@ public class Gift
     /// Optional. Information about the chat that published the gift
     /// </summary>
     public Chat PublisherChat { get; set; }
+
+    /// <summary>
+    /// Optional. The total number of gifts of this type that can be sent by the bot; for limited gifts only
+    /// </summary>
+    public int? PersonalTotalCount { get; set; }
+
+    /// <summary>
+    /// Optional. The number of remaining gifts of this type that can be sent by the bot; for limited gifts only
+    /// </summary>
+    public int? PersonalRemainingCount { get; set; }
+
+    /// <summary>
+    /// Optional. True, if only Telegram Premium subscribers can receive the gift
+    /// </summary>
+    public bool? IsPremium { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the gift can be used (after being upgraded) to customize a user's appearance
+    /// </summary>
+    public bool? HasColors { get; set; }
+
+    /// <summary>
+    /// Optional. Background of the gift
+    /// </summary>
+    public GiftBackground Background { get; set; }
+
+    /// <summary>
+    /// Optional. The total number of different unique gifts that can be obtained by upgrading the gift
+    /// </summary>
+    public int? UniqueGiftVariantCount { get; set; }
 }

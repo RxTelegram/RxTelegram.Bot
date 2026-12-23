@@ -39,4 +39,24 @@ public class UniqueGift
     /// Optional. Information about the chat that published the gift
     /// </summary>
     public Chat PublisherChat { get; set; }
+
+    /// <summary>
+    /// Identifier of the regular gift from which the gift was upgraded
+    /// </summary>
+    public string GiftId { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the gift is assigned from the TON blockchain and can't be resold or transferred in Telegram
+    /// </summary>
+    public bool? IsFromBlockchain { get; set; }
+
+    /// <summary>
+    /// Optional. True, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+    /// </summary>
+    public bool? IsPremium { get; set; }
+
+    /// <summary>
+    /// Optional. The color scheme that can be used by the gift's owner
+    /// </summary>
+    public UniqueGiftColors Colors { get; set; }
 }

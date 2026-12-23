@@ -31,4 +31,9 @@ public class ChecklistTask
     /// Optional. Point in time (Unix timestamp) when the task was completed; 0 if the task wasn't completed
     /// </summary>
     public int? CompletionDate { get; set; }
+
+    /// <summary>
+    /// Optional. Chat that completed the task; omitted if the task wasn't completed by a chat
+    /// </summary>
+    public Chat CompletedByChat { get; set; }
 }

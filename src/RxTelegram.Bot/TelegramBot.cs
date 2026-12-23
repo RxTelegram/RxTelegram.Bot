@@ -1727,4 +1727,36 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     /// <returns>Returns True on success.</returns>
     public Task<bool> DeclineSuggestedPost(DeclineSuggestedPost declineSuggestedPost, CancellationToken cancellationToken = default) =>
         Post<bool>("declineSuggestedPost", declineSuggestedPost, cancellationToken);
+
+    /// <summary>
+    /// Streams a partial message to a user while the message is being generated.
+    /// </summary>
+    /// <param name="sendMessageDraft">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<bool> SendMessageDraft(SendMessageDraft sendMessageDraft, CancellationToken cancellationToken = default) =>
+        Post<bool>("sendMessageDraft", sendMessageDraft, cancellationToken);
+
+    /// <summary>
+    /// Returns the gifts owned and hosted by a user.
+    /// </summary>
+    /// <param name="getUserGifts">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<OwnedGifts> GetUserGifts(GetUserGifts getUserGifts, CancellationToken cancellationToken = default) =>
+        Post<OwnedGifts>("getUserGifts", getUserGifts, cancellationToken);
+
+    /// <summary>
+    /// Returns the gifts owned by a chat.
+    /// </summary>
+    /// <param name="getChatGifts">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<OwnedGifts> GetChatGifts(GetChatGifts getChatGifts, CancellationToken cancellationToken = default) =>
+        Post<OwnedGifts>("getChatGifts", getChatGifts, cancellationToken);
+
+    /// <summary>
+    /// Reposts a story on behalf of a business account from another business account.
+    /// </summary>
+    /// <param name="repostStory">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<Story> RepostStory(RepostStory repostStory, CancellationToken cancellationToken = default) =>
+        Post<Story>("repostStory", repostStory, cancellationToken);
 }

@@ -18,7 +18,7 @@ public class SendPaidMedia : BaseTextRequest, IAllowPaidBroadcast
     public string BusinessConnectionId { get; set; }
 
     /// <summary>
-    /// The number of Telegram Stars that must be paid to buy access to the media
+    /// The number of Telegram Stars that must be paid to buy access to the media; 1-25000
     /// </summary>
     public int StarCount { get; set; }
 
@@ -85,6 +85,11 @@ public class SendPaidMedia : BaseTextRequest, IAllowPaidBroadcast
     /// Parameters of the suggested post; for direct messages chats only
     /// </summary>
     public SuggestedPostParameters SuggestedPostParameters { get; set; }
+
+    /// <summary>
+    /// Optional. Unique identifier for the target message thread (topic)
+    /// </summary>
+    public int? MessageThreadId { get; set; }
 
     protected override IValidationResult Validate() => this.CreateValidation();
 }
