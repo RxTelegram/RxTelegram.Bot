@@ -22,4 +22,9 @@ public class ReplyParameters
     /// Optional. Identifier of the specific checklist task to be replied to
     /// </summary>
     public int? ChecklistTaskId { get; set; }
+
+    /// <summary>
+    /// Optional. Persistent identifier of the specific poll option to be replied to
+    /// </summary>
+    public string PollOptionId { get; set; }
 }

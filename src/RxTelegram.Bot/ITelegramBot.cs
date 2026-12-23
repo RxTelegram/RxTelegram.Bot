@@ -1599,4 +1599,25 @@ public interface ITelegramBot
     /// <param name="setChatMemberTag">The request</param>
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     Task<bool> SetChatMemberTag(SetChatMemberTag setChatMemberTag, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the token of a managed bot.
+    /// </summary>
+    /// <param name="getManagedBotToken">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<string> GetManagedBotToken(GetManagedBotToken getManagedBotToken, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Revokes the current token of a managed bot and generates a new one.
+    /// </summary>
+    /// <param name="replaceManagedBotToken">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<string> ReplaceManagedBotToken(ReplaceManagedBotToken replaceManagedBotToken, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Stores a keyboard button that can be used by a user within a Mini App.
+    /// </summary>
+    /// <param name="savePreparedKeyboardButton">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<PreparedKeyboardButton> SavePreparedKeyboardButton(SavePreparedKeyboardButton savePreparedKeyboardButton, CancellationToken cancellationToken = default);
 }

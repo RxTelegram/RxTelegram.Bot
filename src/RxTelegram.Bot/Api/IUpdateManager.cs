@@ -109,6 +109,11 @@ public interface IUpdateManager
     IObservable<ChatBoostRemoved> RemovedChatBoost { get; }
 
     /// <summary>
+    /// A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
+    /// </summary>
+    IObservable<ManagedBotUpdated> ManagedBot { get; }
+
+    /// <summary>
     /// A reaction to a message was changed by a user.
     /// The bot must be an administrator in the chat and must explicitly specify "message_reaction" in the list of allowed_updates to receive these updates.
     /// The update isn't received for reactions set by bots.
@@ -211,6 +216,11 @@ public interface IUpdateManager
     /// A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates.
     /// </summary>
     IAsyncEnumerable<ChatBoostRemoved> RemovedChatBoostEnumerable();
+
+    /// <summary>
+    /// A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
+    /// </summary>
+    IAsyncEnumerable<ManagedBotUpdated> ManagedBotEnumerable();
 
     /// <summary>
     /// A reaction to a message was changed by a user.

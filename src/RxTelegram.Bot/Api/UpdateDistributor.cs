@@ -44,6 +44,7 @@ public sealed class UpdateDistributor : IUpdateManager, IDisposable
     public IObservable<PollAnswer> PollAnswer => Selector(UpdateType.PollAnswer, update => update.PollAnswer);
     public IObservable<PreCheckoutQuery> PreCheckoutQuery => Selector(UpdateType.PreCheckoutQuery, update => update.PreCheckoutQuery);
     public IObservable<ChatBoostRemoved> RemovedChatBoost => Selector(UpdateType.RemovedChatBoost, update => update.RemovedChatBoost);
+    public IObservable<ManagedBotUpdated> ManagedBot => Selector(UpdateType.ManagedBot, update => update.ManagedBot);
     public IObservable<ShippingQuery> ShippingQuery => Selector(UpdateType.ShippingQuery, update => update.ShippingQuery);
     public IObservable<Update> Update => Selector(null, update => update);
     #endregion
@@ -65,6 +66,7 @@ public sealed class UpdateDistributor : IUpdateManager, IDisposable
   public IAsyncEnumerable<Poll> PollEnumerable() => Poll.ToAsyncEnumerable();
   public IAsyncEnumerable<PreCheckoutQuery> PreCheckoutQueryEnumerable() => PreCheckoutQuery.ToAsyncEnumerable();
   public IAsyncEnumerable<ChatBoostRemoved> RemovedChatBoostEnumerable() => RemovedChatBoost.ToAsyncEnumerable();
+  public IAsyncEnumerable<ManagedBotUpdated> ManagedBotEnumerable() => ManagedBot.ToAsyncEnumerable();
   public IAsyncEnumerable<MessageReactionUpdated> MessageReactionEnumerable() => MessageReaction.ToAsyncEnumerable();
   public IAsyncEnumerable<MessageReactionCountUpdated> MessageReactionCountEnumerable() => MessageReactionCount.ToAsyncEnumerable();
   public IAsyncEnumerable<Update> UpdateEnumerable() => Update.ToAsyncEnumerable();

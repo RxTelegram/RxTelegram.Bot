@@ -54,12 +54,6 @@ public class Poll
     public bool AllowsMultipleAnswers { get; set; }
 
     /// <summary>
-    /// Optional. 0-based identifier of the correct answer option. Available only for polls in the quiz mode,
-    /// which are closed, or was sent (not forwarded) by the bot or to the private chat with the bot.
-    /// </summary>
-    public int? CorrectOptionId { get; set; }
-
-    /// <summary>
     /// Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll,
     /// 0-200 characters
     /// </summary>
@@ -79,4 +73,24 @@ public class Poll
     /// Optional. Point in time (Unix timestamp) when the poll will be automatically closed
     /// </summary>
     public DateTime? CloseDate { get; set; }
+
+    /// <summary>
+    /// Optional. 0-based identifiers of the correct answer options; for polls in quiz mode
+    /// </summary>
+    public List<int> CorrectOptionIds { get; set; }
+
+    /// <summary>
+    /// True, if the poll allows to change the chosen answer options
+    /// </summary>
+    public bool AllowsRevoting { get; set; }
+
+    /// <summary>
+    /// Optional. Description of the poll
+    /// </summary>
+    public string Description { get; set; }
+
+    /// <summary>
+    /// Optional. Special entities that appear in the description
+    /// </summary>
+    public List<MessageEntity> DescriptionEntities { get; set; }
 }

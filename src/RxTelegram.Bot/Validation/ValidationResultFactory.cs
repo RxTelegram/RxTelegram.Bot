@@ -229,7 +229,7 @@ public static class ValidationResultFactory
                                                                                               ValidationErrors.QuestionTooLong)
                                                                                       .ErrorUnless(x => x.Options != null && x.Options.Count() > 1 && x.Options.Count() <= 12,
                                                                                               ValidationErrors.InvalidOptionCount)
-                                                                                      .ErrorIf(x => x.Type == PollType.Quiz && x.CorrectOptionId == null,
+                                                                                      .ErrorIf(x => x.Type == PollType.Quiz && (x.CorrectOptionIds == null || !x.CorrectOptionIds.Any()),
                                                                                            ValidationErrors.CorrectOptionRequired)
                                                                                       .ErrorIf(x => x.OpenPeriod.HasValue && x.CloseDate.HasValue,
                                                                                            ValidationErrors.OnlyOnePropertyCanBeSet);
@@ -861,4 +861,15 @@ public static class ValidationResultFactory
             .ValidateRequired(x => x.ChatId)
             .ValidateRequired(x => x.UserId)
             .ErrorIf(x => x.Tag != null && x.Tag.Length > 16, ValidationErrors.TextTooLong);
+
+    public static ValidationResult<GetManagedBotToken> CreateValidation(this GetManagedBotToken value) =>
+        new ValidationResult<GetManagedBotToken>(value).ValidateRequired(x => x.UserId);
+
+    public static ValidationResult<ReplaceManagedBotToken> CreateValidation(this ReplaceManagedBotToken value) =>
+        new ValidationResult<ReplaceManagedBotToken>(value).ValidateRequired(x => x.UserId);
+
+    public static ValidationResult<SavePreparedKeyboardButton> CreateValidation(this SavePreparedKeyboardButton value) =>
+        new ValidationResult<SavePreparedKeyboardButton>(value)
+            .ValidateRequired(x => x.UserId)
+            .ValidateRequired(x => x.Button);
 }

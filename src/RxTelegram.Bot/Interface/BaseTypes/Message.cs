@@ -553,4 +553,24 @@ public class Message
     /// Optional. Tag or custom title of the sender of the message; for supergroups only
     /// </summary>
     public string SenderTag { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a bot was created to be managed by the current bot
+    /// </summary>
+    public ManagedBotCreated ManagedBotCreated { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: answer option was added to a poll
+    /// </summary>
+    public PollOptionAdded PollOptionAdded { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: answer option was deleted from a poll
+    /// </summary>
+    public PollOptionDeleted PollOptionDeleted { get; set; }
+
+    /// <summary>
+    /// Optional. Persistent identifier of the specific poll option that is being replied to
+    /// </summary>
+    public string ReplyToPollOptionId { get; set; }
 }

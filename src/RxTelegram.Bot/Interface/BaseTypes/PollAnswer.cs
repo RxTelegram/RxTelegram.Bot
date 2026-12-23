@@ -29,4 +29,9 @@ public class PollAnswer
     /// 0-based identifiers of answer options, chosen by the user. May be empty if the user retracted their vote.
     /// </summary>
     public IEnumerable<int> OptionIds { get; set; }
+
+    /// <summary>
+    /// Persistent identifiers of the chosen answer options. May be empty if the vote was retracted
+    /// </summary>
+    public List<string> OptionPersistentIds { get; set; }
 }
