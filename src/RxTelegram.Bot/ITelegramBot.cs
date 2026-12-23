@@ -1592,4 +1592,11 @@ public interface ITelegramBot
     /// </summary>
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     Task<bool> RemoveMyProfilePhoto(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Sets a tag for a regular member in a group or a supergroup.
+    /// </summary>
+    /// <param name="setChatMemberTag">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<bool> SetChatMemberTag(SetChatMemberTag setChatMemberTag, CancellationToken cancellationToken = default);
 }

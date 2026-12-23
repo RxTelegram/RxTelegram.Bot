@@ -100,5 +100,10 @@ public enum MessageEntityType
     /// <summary>
     /// collapsed-by-default block quotation
     /// </summary>
-    ExpandableBlockquote
+    ExpandableBlockquote,
+
+    /// <summary>
+    /// A formatted date and time
+    /// </summary>
+    DateTime
 }

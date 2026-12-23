@@ -1,4 +1,5 @@
-﻿using RxTelegram.Bot.Interface.BaseTypes.Enums;
+﻿using System;
+using RxTelegram.Bot.Interface.BaseTypes.Enums;
 
 namespace RxTelegram.Bot.Interface.BaseTypes;
 
@@ -42,4 +43,14 @@ public class MessageEntity
     /// Use getCustomEmojiStickers to get full information about the sticker
     /// </summary>
     public string CustomEmojiId { get; set; }
+
+    /// <summary>
+    /// Optional. For “date_time” only, the Unix time associated with the entity
+    /// </summary>
+    public DateTime? UnixTime { get; set; }
+
+    /// <summary>
+    /// Optional. For “date_time” only, the string that defines the formatting of the date and time
+    /// </summary>
+    public string DateTimeFormat { get; set; }
 }
