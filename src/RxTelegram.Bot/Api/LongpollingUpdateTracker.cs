@@ -61,7 +61,7 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
                 _isRunning = _observers.Count != 0;
                 if (_isRunning)
                 {
-                    Task.Run(RunUpdateSafe);
+                    Task.Run(RunUpdateSafe, CancellationToken.None); // cancellation is handled inside the loop
                 }
             }
         }
@@ -94,7 +94,7 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
                 var result = await _telegramBot.GetUpdate(getUpdate, _cancellationTokenSource.Token);
                 if (!result.Any())
                 {
-                    await Task.Delay(1000);
+                    await Task.Delay(1000, _cancellationTokenSource.Token);
                     continue;
                 }
 
@@ -189,7 +189,7 @@ public class LongPollingUpdateTracker(ITelegramBot telegramBot)
             if (!_isRunning)
             {
                 _isRunning = true;
-                Task.Run(RunUpdateSafe);
+                Task.Run(RunUpdateSafe, CancellationToken.None); // cancellation is handled inside the loop
             }
         }
 
