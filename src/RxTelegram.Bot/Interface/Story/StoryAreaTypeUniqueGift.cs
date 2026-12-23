@@ -2,12 +2,15 @@ using RxTelegram.Bot.Interface.Story.Enums;
 
 namespace RxTelegram.Bot.Interface.Story;
 
-public class StoryAreaTypeUniqueGift
+/// <summary>
+/// Describes a story area pointing to a unique gift. Currently, a story can have at most 1 unique gift area.
+/// </summary>
+public class StoryAreaTypeUniqueGift : StoryAreaType
 {
     /// <summary>
     /// Type of the area, always "unique_gift"
     /// </summary>
-    public StoryAreaType Type => StoryAreaType.UniqueGift;
+    public override StoryAreaTypes Type { get; set; } = StoryAreaTypes.UniqueGift;
 
     /// <summary>
     /// Unique name of the gift

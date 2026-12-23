@@ -1,4 +1,4 @@
-using RxTelegram.Bot.Interface.BaseTypes;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Base;
 using RxTelegram.Bot.Validation;
 
@@ -18,7 +18,7 @@ public class SetBusinessAccountGiftSettings : BaseBusinessRequest
     /// <summary>
     /// Types of gifts accepted by the business account
     /// </summary>
-    public AccpetedGiftTypes AccpetedGiftTypes { get; set; }
+    public AcceptedGiftTypes AcceptedGiftTypes { get; set; }
 
     protected override IValidationResult Validate() => this.CreateValidation();
 }

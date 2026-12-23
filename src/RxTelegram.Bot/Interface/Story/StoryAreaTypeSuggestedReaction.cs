@@ -1,4 +1,4 @@
-using RxTelegram.Bot.Interface.Reaction.Enums;
+using RxTelegram.Bot.Interface.Reaction;
 using RxTelegram.Bot.Interface.Story.Enums;
 
 namespace RxTelegram.Bot.Interface.Story;
@@ -6,12 +6,12 @@ namespace RxTelegram.Bot.Interface.Story;
 /// <summary>
 /// Describes a story area pointing to a suggested reaction. Currently, a story can have up to 5 suggested reaction areas.
 /// </summary>
-public class StoryAreaTypeSuggestedReaction
+public class StoryAreaTypeSuggestedReaction : StoryAreaType
 {
     /// <summary>
     /// Type of the area, always "suggested_reaction"
     /// </summary>
-    public StoryAreaType Type => StoryAreaType.SuggestedReaction;
+    public override StoryAreaTypes Type { get; set; } = StoryAreaTypes.SuggestedReaction;
 
     /// <summary>
     /// Type of the reaction

@@ -10,15 +10,15 @@ public class LocationAddress
     /// <summary>
     /// Optional. State of the location
     /// </summary>
-    public string? State { get; set; }
+    public string State { get; set; }
 
     /// <summary>
     /// Optional. City of the location
     /// </summary>
-    public string? City { get; set; }
+    public string City { get; set; }
 
     /// <summary>
     /// Optional. Street address of the location
     /// </summary>
-    public string? Street { get; set; }
+    public string Street { get; set; }
 }

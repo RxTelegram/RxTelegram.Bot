@@ -1,9 +1,9 @@
-namespace RxTelegram.Bot.Interface.BaseTypes;
+namespace RxTelegram.Bot.Interface.BaseTypes.Gifts;
 
 /// <summary>
 /// This object describes the types of gifts that can be gifted to a user or a chat.
 /// </summary>
-public class AccpetedGiftTypes
+public class AcceptedGiftTypes
 {
     /// <summary>
     /// True, if unlimited regular gifts are accepted

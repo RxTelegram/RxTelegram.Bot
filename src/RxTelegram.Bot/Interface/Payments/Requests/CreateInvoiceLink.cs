@@ -52,7 +52,7 @@ public class CreateInvoiceLink : BaseValidation
     /// Currently, it must always be 2592000 (30 days) if specified.
     /// Any number of subscriptions can be active for a given bot at the same time,
     /// including multiple concurrent subscriptions from the same user.
-    /// Subscription price must not exceed 2500 Telegram Stars.
+    /// Subscription price must not exceed 10000 Telegram Stars.
     /// </summary>
     public int SubscriptionPeriod { get; set; }
 

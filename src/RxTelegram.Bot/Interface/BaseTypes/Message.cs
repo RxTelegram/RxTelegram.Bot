@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.Games;
 using RxTelegram.Bot.Interface.Giveaway;
 using RxTelegram.Bot.Interface.Passport;
@@ -425,6 +426,16 @@ public class Message
     /// Optional. Service message: the price for paid messages has changed in the chat
     /// </summary>
     public PaidMessagePriceChanged PaidMessagePriceChanged { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a regular gift was sent or received
+    /// </summary>
+    public GiftInfo Gift { get; set; }
+
+    /// <summary>
+    /// Optional. Service message: a unique gift was sent or received
+    /// </summary>
+    public UniqueGiftInfo UniqueGift { get; set; }
 
     /// <summary>
     /// Optional. Service message: video chat scheduled

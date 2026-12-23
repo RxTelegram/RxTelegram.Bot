@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using RxTelegram.Bot.Api;
 using RxTelegram.Bot.Interface.BaseTypes;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Attachments;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Bot;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Callbacks;
@@ -1509,7 +1510,20 @@ public class TelegramBot : BaseTelegramBot, ITelegramBot
     ///
     /// Requires the can_change_name business bot right.
     /// </summary>
-    /// <param name="setBusinessAccountUsername">New first and last name for the business account</param>
+    /// <param name="setBusinessAccountName">New first and last name for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    public Task<bool> SetBusinessAccountName(
+        SetBusinessAccountName setBusinessAccountName,
+        CancellationToken cancellationToken = default) =>
+        Post<bool>("setBusinessAccountName", setBusinessAccountName, cancellationToken);
+
+    /// <summary>
+    /// Changes the username of a managed business account.
+    ///
+    /// Requires the can_change_username business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountUsername">New username for the business account</param>
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     /// <returns>Returns True on success.</returns>
     public Task<bool> SetBusinessAccountUsername(
@@ -1555,6 +1569,18 @@ public class TelegramBot : BaseTelegramBot, ITelegramBot
         RemoveBusinessAccountProfilePhoto removeBusinessAccountProfilePhoto,
         CancellationToken cancellationToken = default) =>
         Post<bool>("removeBusinessAccountProfilePhoto", removeBusinessAccountProfilePhoto, cancellationToken);
+
+    /// <summary>
+    /// Changes the privacy settings pertaining to incoming gifts in a managed business account.
+    /// Requires the can_change_gift_settings business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountGiftSettings">The new gift settings for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    public Task<bool> SetBusinessAccountGiftSettings(
+        SetBusinessAccountGiftSettings setBusinessAccountGiftSettings,
+        CancellationToken cancellationToken = default) =>
+        Post<bool>("setBusinessAccountGiftSettings", setBusinessAccountGiftSettings, cancellationToken);
 
     /// <summary>
     /// Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars business bot right.

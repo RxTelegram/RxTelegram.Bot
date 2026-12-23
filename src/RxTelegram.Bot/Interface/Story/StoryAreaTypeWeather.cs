@@ -2,12 +2,15 @@ using RxTelegram.Bot.Interface.Story.Enums;
 
 namespace RxTelegram.Bot.Interface.Story;
 
-public class StoryAreaTypeWeather
+/// <summary>
+/// Describes a story area containing weather information. Currently, a story can have up to 3 weather areas.
+/// </summary>
+public class StoryAreaTypeWeather : StoryAreaType
 {
     /// <summary>
     /// Type of the area, always "weather"
     /// </summary>
-    public StoryAreaType Type => StoryAreaType.Weather;
+    public override StoryAreaTypes Type { get; set; } = StoryAreaTypes.Weather;
 
     /// <summary>
     /// Temperature, in degree Celsius

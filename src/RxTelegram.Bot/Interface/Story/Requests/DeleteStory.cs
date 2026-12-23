@@ -13,7 +13,7 @@ public class DeleteStory : BaseBusinessRequest
     /// <summary>
     /// Unique identifier of the story to delete
     /// </summary>
-    public long StoryId { get; set; }
+    public int StoryId { get; set; }
 
     protected override IValidationResult Validate() => this.CreateValidation();
 }

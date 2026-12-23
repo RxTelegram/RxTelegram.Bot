@@ -5,12 +5,12 @@ namespace RxTelegram.Bot.Interface.Story;
 /// <summary>
 /// Describes a story area pointing to a location. Currently, a story can have up to 10 location areas.
 /// </summary>
-public class StoryAreaTypeLocation
+public class StoryAreaTypeLocation : StoryAreaType
 {
     /// <summary>
     /// Type of the area, always "location"
     /// </summary>
-    public StoryAreaType Type => StoryAreaType.Location;
+    public override StoryAreaTypes Type { get; set; } = StoryAreaTypes.Location;
 
     /// <summary>
     /// Location latitude in degrees
@@ -25,5 +25,5 @@ public class StoryAreaTypeLocation
     /// <summary>
     /// Optional. Address of the location
     /// </summary>
-    public LocationAddress? Address { get; set; }
+    public LocationAddress Address { get; set; }
 }

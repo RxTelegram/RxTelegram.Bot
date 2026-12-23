@@ -721,17 +721,15 @@ public static class ValidationResultFactory
     public static ValidationResult<SetBusinessAccountName> CreateValidation(this SetBusinessAccountName value) =>
         new ValidationResult<SetBusinessAccountName>(value).ValidateRequired(x => x.BusinessConnectionId)
                                                             .ValidateRequired(x => x.FirstName)
-                                                            .IsTrue(x => x.FirstName.Length <= 64, ValidationErrors.TextTooLong);
+                                                            .IsTrue(x => x.FirstName == null || x.FirstName.Length <= 64, ValidationErrors.TextTooLong);
 
     public static ValidationResult<SetBusinessAccountUsername> CreateValidation(this SetBusinessAccountUsername value) =>
         new ValidationResult<SetBusinessAccountUsername>(value).ValidateRequired(x => x.BusinessConnectionId)
-                                                                .ValidateRequired(x => x.Username)
-                                                                .IsTrue(x => x.Username.Length <= 32, ValidationErrors.TextTooLong);
+                                                                .IsTrue(x => x.Username == null || x.Username.Length <= 32, ValidationErrors.TextTooLong);
 
     public static ValidationResult<SetBusinessAccountBio> CreateValidation(this SetBusinessAccountBio value) =>
         new ValidationResult<SetBusinessAccountBio>(value).ValidateRequired(x => x.BusinessConnectionId)
-                                                           .ValidateRequired(x => x.Bio)
-                                                           .IsTrue(x => x.Bio.Length <= 140, ValidationErrors.TextTooLong);
+                                                           .IsTrue(x => x.Bio == null || x.Bio.Length <= 140, ValidationErrors.TextTooLong);
 
     public static ValidationResult<SetBusinessAccountProfilePhoto> CreateValidation(this SetBusinessAccountProfilePhoto value) =>
         new ValidationResult<SetBusinessAccountProfilePhoto>(value)
@@ -746,7 +744,10 @@ public static class ValidationResultFactory
         new ValidationResult<SetBusinessAccountGiftSettings>(value)
             .ValidateRequired(x => x.BusinessConnectionId)
             .ValidateRequired(x => x.ShowGiftButton)
-            .ValidateRequired(x => x.AccpetedGiftTypes);
+            .ValidateRequired(x => x.AcceptedGiftTypes);
+
+    public static ValidationResult<GetBusinessAccountGifts> CreateValidation(this GetBusinessAccountGifts value) =>
+        new ValidationResult<GetBusinessAccountGifts>(value).ValidateRequired(x => x.BusinessConnectionId);
 
     public static ValidationResult<GetBusinessAccountStarBalance> CreateValidation(this GetBusinessAccountStarBalance value) =>
         new ValidationResult<GetBusinessAccountStarBalance>(value).ValidateRequired(x => x.BusinessConnectionId);

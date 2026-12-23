@@ -1,16 +1,15 @@
+using RxTelegram.Bot.Interface.BaseTypes.Requests.Base;
+using RxTelegram.Bot.Interface.Validation;
+using RxTelegram.Bot.Validation;
+
 namespace RxTelegram.Bot.Interface.Business.Requests;
 
 /// <summary>
 /// Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars business bot right.
 /// Returns OwnedGifts on success.
 /// </summary>
-public class GetBusinessAccountGifts
+public class GetBusinessAccountGifts : BaseBusinessRequest
 {
-    /// <summary>
-    /// Unique identifier of the business connection
-    /// </summary>
-    public string BusinessConnectionId { get; set; }
-
     /// <summary>
     /// Pass True to exclude gifts that aren't saved to the account's profile page
     /// </summary>
@@ -50,4 +49,6 @@ public class GetBusinessAccountGifts
     /// The maximum number of gifts to be returned; 1-100. Defaults to 100
     /// </summary>
     public int? Limit { get; set; }
+
+    protected override IValidationResult Validate() => this.CreateValidation();
 }

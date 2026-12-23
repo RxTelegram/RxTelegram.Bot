@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using RxTelegram.Bot.Api;
 using RxTelegram.Bot.Interface.BaseTypes;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Attachments;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Bot;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Callbacks;
@@ -25,6 +26,7 @@ using RxTelegram.Bot.Interface.Reaction.Requests;
 using RxTelegram.Bot.Interface.Setup;
 using RxTelegram.Bot.Interface.Stickers;
 using RxTelegram.Bot.Interface.Stickers.Requests;
+using RxTelegram.Bot.Interface.Story.Requests;
 using File = RxTelegram.Bot.Interface.BaseTypes.File;
 
 namespace RxTelegram.Bot;
@@ -1307,4 +1309,171 @@ public interface ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     /// <returns>Returns True on success.</returns>
     Task<bool> GiftPremiumSubscription(GiftPremiumSubscription giftPremiumSubscription, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Marks incoming message as read on behalf of a business account.
+    /// Requires the can_read_messages business bot right.
+    /// </summary>
+    /// <param name="readBusinessMessage">The message to mark as read</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> ReadBusinessMessage(ReadBusinessMessage readBusinessMessage, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Delete messages on behalf of a business account.
+    /// Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself,
+    /// or the can_delete_all_messages business bot right to delete any message.
+    /// </summary>
+    /// <param name="deleteBusinessMessages">Messages to delete</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> DeleteBusinessMessages(DeleteBusinessMessages deleteBusinessMessages, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the first and last name of a managed business account.
+    /// Requires the can_change_name business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountName">New first and last name for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> SetBusinessAccountName(SetBusinessAccountName setBusinessAccountName, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the username of a managed business account.
+    /// Requires the can_change_username business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountUsername">New username for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> SetBusinessAccountUsername(
+        SetBusinessAccountUsername setBusinessAccountUsername,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the bio of a managed business account.
+    /// Requires the can_change_bio business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountBio">Sets the bio for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> SetBusinessAccountBio(SetBusinessAccountBio setBusinessAccountBio, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the profile photo of a managed business account.
+    /// Requires the can_edit_profile_photo business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountProfilePhoto">The profile photo to set for the business account.</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> SetBusinessAccountProfilePhoto(
+        SetBusinessAccountProfilePhoto setBusinessAccountProfilePhoto,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Removes the current profile photo of a managed business account.
+    /// Requires the can_edit_profile_photo business bot right.
+    /// </summary>
+    /// <param name="removeBusinessAccountProfilePhoto">Information about the profile photo to remove.</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> RemoveBusinessAccountProfilePhoto(
+        RemoveBusinessAccountProfilePhoto removeBusinessAccountProfilePhoto,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the privacy settings pertaining to incoming gifts in a managed business account.
+    /// Requires the can_change_gift_settings business bot right.
+    /// </summary>
+    /// <param name="setBusinessAccountGiftSettings">The new gift settings for the business account</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> SetBusinessAccountGiftSettings(
+        SetBusinessAccountGiftSettings setBusinessAccountGiftSettings,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the amount of Telegram Stars owned by a managed business account.
+    /// Requires the can_view_gifts_and_stars business bot right.
+    /// </summary>
+    /// <param name="getBusinessAccountStarBalance">Request to get the business account star balance</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns a <see cref="StarAmount"/> object.</returns>
+    Task<StarAmount> GetBusinessAccountStarBalance(
+        GetBusinessAccountStarBalance getBusinessAccountStarBalance,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Transfers Telegram Stars from the business account balance to the bot's balance.
+    /// Requires the can_transfer_stars business bot right.
+    /// </summary>
+    /// <param name="transferBusinessAccountStars">Amount to transfer</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> TransferBusinessAccountStars(
+        TransferBusinessAccountStars transferBusinessAccountStars,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the gifts received and owned by a managed business account.
+    /// Requires the can_view_gifts_and_stars business bot right.
+    /// </summary>
+    /// <param name="getBusinessAccountGifts">Filters and pagination for the gifts to return</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns a <see cref="OwnedGifts"/> object.</returns>
+    Task<OwnedGifts> GetBusinessAccountGifts(
+        GetBusinessAccountGifts getBusinessAccountGifts,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Converts a given regular gift to Telegram Stars.
+    /// Requires the can_convert_gifts_to_stars business bot right.
+    /// </summary>
+    /// <param name="convertGiftToStars">Information about the gift to convert</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> ConvertGiftToStars(ConvertGiftToStars convertGiftToStars, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right.
+    /// Additionally requires the can_transfer_stars business bot right if the upgrade is paid.
+    /// </summary>
+    /// <param name="upgradeGift">Gift to upgrade</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> UpgradeGift(UpgradeGift upgradeGift, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right.
+    /// Requires can_transfer_stars business bot right if the transfer is paid.
+    /// </summary>
+    /// <param name="transferGift">Information about the transfer</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> TransferGift(TransferGift transferGift, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right.
+    /// </summary>
+    /// <param name="postStory">The story to post</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns a <see cref="Story"/> object.</returns>
+    Task<Story> PostStory(PostStory postStory, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Edits a story previously posted by the bot on behalf of a managed business account.
+    /// Requires the can_manage_stories business bot right.
+    /// </summary>
+    /// <param name="editStory">The story to edit</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns a <see cref="Story"/> object.</returns>
+    Task<Story> EditStory(EditStory editStory, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Deletes a story previously posted by the bot on behalf of a managed business account.
+    /// Requires the can_manage_stories business bot right.
+    /// </summary>
+    /// <param name="deleteStory">The story to delete</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    /// <returns>Returns True on success.</returns>
+    Task<bool> DeleteStory(DeleteStory deleteStory, CancellationToken cancellationToken = default);
 }

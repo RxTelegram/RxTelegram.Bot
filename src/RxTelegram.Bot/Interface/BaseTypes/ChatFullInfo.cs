@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using RxTelegram.Bot.Interface.BaseTypes.Enums;
+using RxTelegram.Bot.Interface.BaseTypes.Gifts;
 using RxTelegram.Bot.Interface.BaseTypes.Requests.Chats;
 using RxTelegram.Bot.Interface.Business;
 using RxTelegram.Bot.Interface.Reaction.Enums;
@@ -19,7 +20,10 @@ public class ChatFullInfo
     /// </summary>
     public ChatType Type { get; set; }
 
-    public bool CanSendGift { get; set; }
+    /// <summary>
+    /// Information about types of gifts that are accepted by the chat or by the corresponding user for private chats
+    /// </summary>
+    public AcceptedGiftTypes AcceptedGiftTypes { get; set; }
 
     /// <summary>
     /// Optional. Title, for channels and group chats

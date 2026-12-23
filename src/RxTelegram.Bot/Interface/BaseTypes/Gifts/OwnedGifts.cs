@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace RxTelegram.Bot.Interface.BaseTypes;
+namespace RxTelegram.Bot.Interface.BaseTypes.Gifts;
 
 /// <summary>
 /// Contains the list of gifts received and owned by a user or a chat.
@@ -18,7 +18,7 @@ public class OwnedGifts
     public List<OwnedGift> Gifts { get; set; }
 
     /// <summary>
-    /// Offset for the next request. If empty, then there are no more results
+    /// Optional. Offset for the next request. If empty, then there are no more results
     /// </summary>
-    public string? NextOffset { get; set; }
+    public string NextOffset { get; set; }
 }

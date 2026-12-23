@@ -1,5 +1,3 @@
-using RxTelegram.Bot.Interface.Story.Enums;
-
 namespace RxTelegram.Bot.Interface.Story;
 
 /// <summary>

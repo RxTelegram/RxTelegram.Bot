@@ -35,7 +35,7 @@ public class GiftPremiumSubscription : BaseValidation
     /// Mode for parsing entities in the text. See formatting options for more details.
     /// Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, and “custom_emoji” are ignored.
     /// </summary>
-    public ParseMode TextParseMode { get; set; }
+    public ParseMode? TextParseMode { get; set; }
 
     /// <summary>
     /// A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode.
