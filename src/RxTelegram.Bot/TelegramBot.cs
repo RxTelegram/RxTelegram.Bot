@@ -1686,4 +1686,27 @@ public partial class TelegramBot : BaseTelegramBot, ITelegramBot
     public Task<bool> DeleteStory(
         DeleteStory deleteStory,
         CancellationToken cancellationToken = default) => Post<bool>("deleteStory", deleteStory, cancellationToken);
+
+    /// <summary>
+    /// Use this method to send a checklist on behalf of a connected business account.
+    /// </summary>
+    /// <param name="sendChecklist">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<Message> SendChecklist(SendChecklist sendChecklist, CancellationToken cancellationToken = default) =>
+        Post<Message>("sendChecklist", sendChecklist, cancellationToken);
+
+    /// <summary>
+    /// Use this method to edit a checklist on behalf of a connected business account.
+    /// </summary>
+    /// <param name="editMessageChecklist">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<Message> EditMessageChecklist(EditMessageChecklist editMessageChecklist, CancellationToken cancellationToken = default) =>
+        Post<Message>("editMessageChecklist", editMessageChecklist, cancellationToken);
+
+    /// <summary>
+    /// Returns the current Telegram Stars balance of the bot.
+    /// </summary>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    public Task<StarAmount> GetMyStarBalance(CancellationToken cancellationToken = default) =>
+        Get<StarAmount>("getMyStarBalance", cancellationToken: cancellationToken);
 }

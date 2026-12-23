@@ -1,3 +1,4 @@
+using System;
 using RxTelegram.Bot.Interface.BaseTypes.Enums;
 
 namespace RxTelegram.Bot.Interface.BaseTypes.Gifts;
@@ -14,7 +15,7 @@ public class UniqueGiftInfo
 
     /// <summary>
     /// Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts,
-    /// or “transfer” for gifts transferred from other users or channels.
+    /// “transfer” for gifts transferred from other users or channels, or “resale” for gifts bought from other users.
     /// </summary>
     public UniqueGiftOrigin Origin { get; set; }
 
@@ -29,4 +30,14 @@ public class UniqueGiftInfo
     /// omitted if the bot cannot transfer the gift
     /// </summary>
     public int? TransferStarCount { get; set; }
+
+    /// <summary>
+    /// Optional. For gifts bought from other users, the price paid for the gift
+    /// </summary>
+    public int? LastResaleStarCount { get; set; }
+
+    /// <summary>
+    /// Optional. Point in time when the gift can be transferred. If it is in the past, then the gift can be transferred now
+    /// </summary>
+    public DateTime? NextTransferDate { get; set; }
 }

@@ -1508,4 +1508,24 @@ public interface ITelegramBot
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     /// <returns>Returns True on success.</returns>
     Task<bool> DeleteStory(DeleteStory deleteStory, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Use this method to send a checklist on behalf of a connected business account.
+    /// </summary>
+    /// <param name="sendChecklist">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<Message> SendChecklist(SendChecklist sendChecklist, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Use this method to edit a checklist on behalf of a connected business account.
+    /// </summary>
+    /// <param name="editMessageChecklist">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<Message> EditMessageChecklist(EditMessageChecklist editMessageChecklist, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the current Telegram Stars balance of the bot.
+    /// </summary>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<StarAmount> GetMyStarBalance(CancellationToken cancellationToken = default);
 }

@@ -13,5 +13,10 @@ public enum UniqueGiftOrigin
     /// <summary>
     /// The gift was transferred from another user
     /// </summary>
-    Transfer
+    Transfer,
+
+    /// <summary>
+    /// The gift was bought from another user
+    /// </summary>
+    Resale
 }

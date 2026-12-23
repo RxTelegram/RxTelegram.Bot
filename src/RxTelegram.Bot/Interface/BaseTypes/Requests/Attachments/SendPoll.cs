@@ -41,7 +41,7 @@ public class SendPoll : BaseRequest, IProtectContent, IAllowPaidBroadcast
 
     /// <summary>
     /// Required
-    /// A JSON-serialized list of answer options, 2-10 strings 1-100 characters each
+    /// A JSON-serialized list of answer options, 2-12 strings 1-100 characters each
     /// </summary>
     public IEnumerable<InputPollOption>  Options { get; set; }
 
