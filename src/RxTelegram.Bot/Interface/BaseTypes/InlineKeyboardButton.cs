@@ -1,4 +1,5 @@
-﻿using RxTelegram.Bot.Interface.Games;
+﻿using RxTelegram.Bot.Interface.BaseTypes.Enums;
+using RxTelegram.Bot.Interface.Games;
 
 namespace RxTelegram.Bot.Interface.BaseTypes;
 
@@ -73,4 +74,14 @@ public class InlineKeyboardButton
     /// NOTE: This type of button must always be the first button in the first row.
     /// </summary>
     public bool? Pay { get; set; }
+
+    /// <summary>
+    /// Optional. Unique identifier of the custom emoji shown before the text of the button
+    /// </summary>
+    public string IconCustomEmojiId { get; set; }
+
+    /// <summary>
+    /// Optional. Style of the button. If omitted, an app-specific style is used
+    /// </summary>
+    public ButtonStyle? Style { get; set; }
 }

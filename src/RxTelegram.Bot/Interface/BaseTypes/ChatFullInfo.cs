@@ -294,4 +294,9 @@ public class ChatFullInfo
     /// Optional. The color scheme based on a unique gift
     /// </summary>
     public UniqueGiftColors UniqueGiftColors { get; set; }
+
+    /// <summary>
+    /// Optional. For private chats, the first audio added to the profile of the user
+    /// </summary>
+    public Audio FirstProfileAudio { get; set; }
 }

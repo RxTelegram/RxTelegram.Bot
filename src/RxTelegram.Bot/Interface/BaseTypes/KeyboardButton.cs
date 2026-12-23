@@ -1,4 +1,6 @@
-﻿namespace RxTelegram.Bot.Interface.BaseTypes;
+﻿using RxTelegram.Bot.Interface.BaseTypes.Enums;
+
+namespace RxTelegram.Bot.Interface.BaseTypes;
 
 public class KeyboardButton
 {
@@ -40,4 +42,14 @@ public class KeyboardButton
     /// The Web App will be able to send a “web_app_data” service message. Available in private chats only.
     /// </summary>
     public WebAppInfo WebApp { get; set; }
+
+    /// <summary>
+    /// Optional. Unique identifier of the custom emoji shown before the text of the button
+    /// </summary>
+    public string IconCustomEmojiId { get; set; }
+
+    /// <summary>
+    /// Optional. Style of the button. If omitted, an app-specific style is used
+    /// </summary>
+    public ButtonStyle? Style { get; set; }
 }

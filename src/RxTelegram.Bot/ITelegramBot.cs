@@ -1572,4 +1572,24 @@ public interface ITelegramBot
     /// <param name="repostStory">The request</param>
     /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
     Task<Story> RepostStory(RepostStory repostStory, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns the list of profile audios of a user.
+    /// </summary>
+    /// <param name="getUserProfileAudios">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<UserProfileAudios> GetUserProfileAudios(GetUserProfileAudios getUserProfileAudios, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Changes the profile photo of the bot.
+    /// </summary>
+    /// <param name="setMyProfilePhoto">The request</param>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<bool> SetMyProfilePhoto(SetMyProfilePhoto setMyProfilePhoto, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Removes the profile photo of the bot.
+    /// </summary>
+    /// <param name="cancellationToken">Propagates notification that operations should be canceled.</param>
+    Task<bool> RemoveMyProfilePhoto(CancellationToken cancellationToken = default);
 }

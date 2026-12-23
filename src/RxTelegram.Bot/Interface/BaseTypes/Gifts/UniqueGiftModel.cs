@@ -1,3 +1,4 @@
+using RxTelegram.Bot.Interface.BaseTypes.Enums;
 using RxTelegram.Bot.Interface.Stickers;
 
 namespace RxTelegram.Bot.Interface.BaseTypes.Gifts;
@@ -21,4 +22,9 @@ public class UniqueGiftModel
     /// The number of unique gifts that receive this model for every 1000 gifts upgraded
     /// </summary>
     public int RarityPerMille { get; set; }
+
+    /// <summary>
+    /// Optional. Rarity of the model if it is a crafted model
+    /// </summary>
+    public UniqueGiftModelRarity? Rarity { get; set; }
 }
